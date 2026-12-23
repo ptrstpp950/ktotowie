@@ -148,6 +148,17 @@ Widoki TV i gracza otrzymują jasną paletę, wyraziste obramowania i duże kolo
 - Interfejs pozostaje czytelny na TV i ekranach dotykowych, a istniejące funkcje nie są zastępowane statycznym prototypem.
 - Strona główna i edytor quizów zachowują dotychczasowy wygląd.
 
+## ADR-009: Strona główna i FAQ w stylu Stitch
+- **Data**: 2026-12-23
+- **Status**: Zaakceptowane
+
+### Kontekst i decyzja
+Strona główna otrzymuje stylistykę spójną z TV i kontrolerem, zachowując istniejące ścieżki do gry, quizów i logowania. Sekcja FAQ korzysta z natywnych elementów `details` i opisuje faktyczne zasady gry. Przycisk ekranu TV otwiera okno z instrukcją połączenia i opcją użycia bieżącego urządzenia jako TV.
+
+### Konsekwencje
+- Instrukcja rozpoczęcia gry i odpowiedzi na pytania są dostępne również na telefonach i z klawiatury.
+- Edytor quizów zachowuje dotychczasowy wygląd.
+
 
 
 
