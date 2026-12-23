@@ -1,0 +1,175 @@
+html[data-theme='christmas'] {
+  --gold: #f3cb73;
+  --gold-bright: #ffe4a8;
+  --muted: #c7d9cb;
+  --bg-panel: rgba(15, 54, 41, 0.94);
+}
+
+html[data-theme='christmas'] .home-page .stage-beams,
+html[data-theme='christmas'] .tv-screen .stage-beams,
+html[data-theme='christmas'] .phone-screen .stage-beams {
+  background-color: #f8f6ec;
+  background-image:
+    radial-gradient(ellipse 55% 40% at 8% 0%, rgba(166, 42, 52, 0.12), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 95% 0%, rgba(12, 104, 72, 0.17), transparent 70%),
+    radial-gradient(circle, rgba(20, 92, 63, 0.12) 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(174, 48, 57, 0.10) 1.5px, transparent 2px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  background-position: 0 0, 0 0, 0 0, 16px 16px;
+}
+
+html[data-theme='christmas'] .home-nav,
+html[data-theme='christmas'] .tv-header,
+html[data-theme='christmas'] .phone-topbar {
+  border-color: #234532;
+  border-top: 5px solid #a62a34;
+}
+
+html[data-theme='christmas'] .home-logo-icon,
+html[data-theme='christmas'] .tv-brand-star {
+  background: #eabf66;
+}
+
+html[data-theme='christmas'] .home-logo::after,
+html[data-theme='christmas'] .tv-brand-pill::after {
+  content: '✦ ❄';
+  color: #a62a34;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+html[data-theme='christmas'] .home-kicker {
+  background: #a62a34;
+  border-color: #64232b;
+  color: #fff;
+}
+
+html[data-theme='christmas'] .home-kicker::after {
+  content: '  ✦  ŚWIĄTECZNE GRANIE';
+}
+
+html[data-theme='christmas'] .home-intro h1 span,
+html[data-theme='christmas'] .home-section-label,
+html[data-theme='christmas'] .home-decks-link,
+html[data-theme='christmas'] .home-faq summary span {
+  color: #a12733;
+}
+
+html[data-theme='christmas'] .home-how,
+html[data-theme='christmas'] .tv-screen .tv-qr-card {
+  background: #dcecdf;
+  border-color: #234532;
+}
+
+html[data-theme='christmas'] .home-how li > span,
+html[data-theme='christmas'] .home-intro-tags span {
+  background: #fffaf0;
+  border-color: #234532;
+}
+
+html[data-theme='christmas'] .home-how li > span {
+  background: #f5dfb0;
+}
+
+html[data-theme='christmas'] .home-launch-tv { background: #dbeade; }
+html[data-theme='christmas'] .home-launch-phone { background: #f7ded8; }
+html[data-theme='christmas'] .home-launch-phone .home-launch-icon { background: #f5dfb0; }
+html[data-theme='christmas'] .home-play,
+html[data-theme='christmas'] .home-faq details,
+html[data-theme='christmas'] .home-tv-dialog {
+  background: #fffdf5;
+  border-color: #234532;
+}
+
+html[data-theme='christmas'] .home-use-tv,
+html[data-theme='christmas'] .tv-screen .btn-primary,
+html[data-theme='christmas'] .phone-screen .btn-primary {
+  background: #a62a34;
+  border-color: #64232b;
+  color: #fff;
+}
+
+html[data-theme='christmas'] .home-use-tv:hover,
+html[data-theme='christmas'] .tv-screen .btn-primary:hover,
+html[data-theme='christmas'] .phone-screen .btn-primary:hover {
+  background: #85232c;
+}
+
+html[data-theme='christmas'] .tv-screen,
+html[data-theme='christmas'] .phone-screen {
+  --gold: #8d2931;
+  --gold-bright: #8d2931;
+  --muted: #52665a;
+  --opt-0: #d5e9d8;
+  --opt-1: #f6e1ac;
+  --opt-2: #d8e7e5;
+  --opt-3: #f3d7d1;
+}
+
+html[data-theme='christmas'] .tv-screen .tv-code-pill,
+html[data-theme='christmas'] .tv-screen .tv-badge,
+html[data-theme='christmas'] .phone-screen .phone-score-pill,
+html[data-theme='christmas'] .tv-screen .timer-clock,
+html[data-theme='christmas'] .phone-screen .timer-clock {
+  background: #f5dfb0;
+  color: #27382b;
+}
+
+html[data-theme='christmas'] .tv-screen .tv-code-huge,
+html[data-theme='christmas'] .tv-screen .tv-room-code,
+html[data-theme='christmas'] .phone-screen .studio-eyebrow,
+html[data-theme='christmas'] .phone-screen .phone-rank,
+html[data-theme='christmas'] .phone-screen .phone-question-category {
+  color: #9c2732;
+}
+
+html[data-theme='christmas'] .tv-screen .round-chip.active,
+html[data-theme='christmas'] .phone-screen .round-chip.active,
+html[data-theme='christmas'] .tv-screen .cat-chip.active,
+html[data-theme='christmas'] .phone-screen .cat-chip.active,
+html[data-theme='christmas'] .phone-screen .avatar-btn.selected {
+  background: #d4e9d8;
+  border-color: #315d3d;
+  color: #173c2a;
+}
+
+html[data-theme='christmas'] .tv-screen .timer-fill,
+html[data-theme='christmas'] .phone-screen .timer-fill,
+html[data-theme='christmas'] .tv-screen .vote-bar-fill {
+  background: #a62a34;
+}
+
+html[data-theme='christmas'] .tv-screen .vote-card:nth-child(4n + 1) { background: #d9eada; }
+html[data-theme='christmas'] .tv-screen .vote-card:nth-child(4n + 2) { background: #f7e4b7; }
+html[data-theme='christmas'] .tv-screen .vote-card:nth-child(4n + 3) { background: #f4dcd5; }
+html[data-theme='christmas'] .tv-screen .vote-card:nth-child(4n + 4) { background: #e0ede7; }
+html[data-theme='christmas'] .tv-screen .leaderboard-row.first { background: #f7e4b7; }
+html[data-theme='christmas'] .tv-screen .status-pill.done { background: #d9eada; }
+html[data-theme='christmas'] .tv-screen .place-1 .podium-block { background: #eabf66; }
+
+html[data-theme='christmas'] .decks-page .stage-beams {
+  background:
+    radial-gradient(circle at 20% 0%, rgba(158, 39, 51, 0.3), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(23, 112, 73, 0.35), transparent 45%),
+    #102a20;
+}
+
+html[data-theme='christmas'] .decks-page .stage-beams::before,
+html[data-theme='christmas'] .decks-page .stage-beams::after { display: none; }
+
+html[data-theme='christmas'] .decks-page .card {
+  background: linear-gradient(180deg, #1d5039, #123426);
+  border-color: #d8b260;
+}
+
+html[data-theme='christmas'] .decks-page .btn-primary {
+  background: #a62a34;
+  color: #fff;
+  box-shadow: 0 6px 0 #65212a;
+}
+
+html[data-theme='christmas'] .decks-page .input-field,
+html[data-theme='christmas'] .decks-page .deck-question-box {
+  background: #102a20;
+}

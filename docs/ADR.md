@@ -159,6 +159,28 @@ Strona główna otrzymuje stylistykę spójną z TV i kontrolerem, zachowując i
 - Instrukcja rozpoczęcia gry i odpowiedzi na pytania są dostępne również na telefonach i z klawiatury.
 - Edytor quizów zachowuje dotychczasowy wygląd.
 
+## ADR-010: Globalny motyw konfigurowany na serwerze
+- **Data**: 2026-12-23
+- **Status**: Zaakceptowane
+
+### Kontekst i decyzja
+Gra ma oferować wygląd klasyczny i świąteczny, domyślnie świąteczny. Administrator wybiera motyw zmienną `APP_THEME` na serwerze; punkt `/api/config` udostępnia wybór wszystkim klientom bez zapisu indywidualnych preferencji.
+
+### Konsekwencje
+- Zmiana wymaga restartu serwera i odświeżenia otwartych stron. Przy braku odpowiedzi konfiguracji stosowany jest motyw świąteczny.
+- Motyw zmienia tylko prezentację i nie modyfikuje zasad rozgrywki.
+
+## ADR-011: Podgląd linku Open Graph
+- **Data**: 2026-12-23
+- **Status**: Zaakceptowane
+
+### Decyzja
+Statyczne metadane Open Graph i Twitter Card wskazują obraz 1200×628 oraz publiczny adres `https://ktotowie.pl/`, tak aby roboty komunikatorów mogły odczytać podgląd bez uruchamiania JavaScriptu.
+
+### Konsekwencje
+- Przy zmianie publicznej domeny należy zaktualizować adresy w `client/index.html`.
+- Grafika jest niezależna od wybranego motywu gry.
+
 
 
 

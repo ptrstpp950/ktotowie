@@ -31,5 +31,12 @@ npm start
 
 Serwer wystawi wtedy całość na porcie `3001` (`http://<TWOJE_IP_LAN>:3001/tv`).
 
+## Motyw
+
+Motyw jest wspólny dla wszystkich urządzeń i ustawiany na serwerze zmienną `APP_THEME`.
+Domyślnie działa `christmas` (świąteczny); ustaw `APP_THEME=classic`, aby przywrócić
+zwykły wygląd. Po zmianie uruchom ponownie serwer i odśwież otwarte strony.
+Jeśli konfiguracja serwera jest niedostępna, interfejs korzysta z motywu świątecznego.
+
 ## Dodawanie własnych pytań
 Edytuj plik `data/questions.pl.json` — każda kategoria ma `id`, `name`, `emoji` oraz listę `questions` z polami `id`, `question`, `options` (4 odpowiedzi) i `correctIndex` (`0`–`3`).

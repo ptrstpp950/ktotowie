@@ -11,6 +11,7 @@ import { GameEngine } from './gameEngine.js';
 import { QuestionStore } from './questionStore.js';
 import { SessionStore } from './sessionStore.js';
 import { LocalFileStorage } from './storage.js';
+import { resolveTheme } from '../shared/theme.js';
 import type {
   CreateRoomAck,
   CustomDeck,
@@ -22,6 +23,7 @@ import type {
 const PORT = Number(process.env.PORT ?? 3001);
 const IS_PROD = process.env.NODE_ENV === 'production';
 const PUBLIC_PORT = IS_PROD ? PORT : Number(process.env.CLIENT_PORT ?? 5173);
+const APP_THEME = resolveTheme(process.env.APP_THEME);
 const CLEANUP_INTERVAL_MS = 60 * 60 * 1000;
 
 function getLanIp(): string {
@@ -106,6 +108,10 @@ app.get('/api/health', (_req, res) => {
       count: c.questions.length
     }))
   });
+});
+
+app.get('/api/config', (_req, res) => {
+  res.set('Cache-Control', 'no-store').json({ theme: APP_THEME });
 });
 
 app.get('/api/decks', async (req, res) => {
