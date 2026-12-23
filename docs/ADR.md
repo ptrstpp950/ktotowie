@@ -1,0 +1,140 @@
+# Architectural Decision Records (ADR)
+
+## ADR-001: Architektura gry quizowej TV + Telefony (MVP)
+- **Data**: 2026-12-22
+- **Status**: Zaakceptowane
+
+### Kontekst
+Celem jest stworzenie lokalnej gry imprezowej analogicznej do *Wiedza to potęga*, działającej na zwykłym telewizorze (przeglądarka TV lub udostępnienie karty) i sterowanej telefonami graczy w sieci LAN, z możliwością późniejszego rozszerzenia o Google Cast Web Receiver.
+
+### Decyzja
+1. **Stack**: Node.js + Express + Socket.IO (backend) oraz React + Vite (frontend) w jednym repozytorium TypeScript ze wspólnymi typami w `shared/types.ts`.
+2. **Synchronizacja stanu**: Autorytatywny silnik gry po stronie serwera (`server/gameEngine.ts`) przechowuje stan pokoi w pamięci, zarządza timerami faz (`LOBBY -> VOTING -> POWERUP_SELECT -> QUESTION -> REVEAL -> LEADERBOARD -> PODIUM`) i rozsyła pełną projekcję publicznego stanu pokoju (`room:state`) przez Socket.IO.
+3. **Odporność na telefony**: Każdy gracz otrzymuje trwałe `playerId` w `localStorage`, co pozwala bezpiecznie wrócić do trwającej gry po wygaszeniu ekranu telefonu.
+4. **Dostępność w LAN**: Serwer wykrywa lokalny adres IPv4 interfejsu sieciowego (`os.networkInterfaces()`) i generuje docelowy adres `/join?room=XXXX` renderowany jako kod QR na ekranie TV.
+5. **Baza pytań**: Lokalny plik JSON (`data/questions.pl.json`) podzielony na kategorie, ładowany przez `QuestionStore`, dzięki czemu gra działa bez zewnętrznego API i bez opóźnień, a w przyszłości można dodać importer (np. Open Trivia DB).
+
+### Konsekwencje
+- Proste uruchomienie (`npm run dev` lub `npm run build && npm start`) bez bazy danych.
+- Widok `/tv` nie wymaga pilota do rozpoczęcia gry — pierwszy gracz (Host) może wystartować rozgrywkę z telefonu.
+- Stan pokoi jest ulotny (w pamięci RAM), co jest wystarczające dla sesji imprezowych w sieci lokalnej.
+
+## ADR-002: Wybór kategorii w lobby, blokada powtórek i baza 200 pytań
+- **Data**: 2026-12-22
+- **Status**: Zaakceptowane
+
+### Kontekst
+Po pierwszych testach na telewizorze Google TV pojawiła się potrzeba większej różnorodności pytań, zapobiegania powtarzaniu tej samej kategorii w kolejnych rundach oraz wyboru interesujących kategorii przed startem gry.
+
+### Decyzja
+1. **Baza pytań**: Rozbudowano `data/questions.pl.json` do 200 pytań w 10 kategoriach (po 20 pytań o mieszanym poziomie trudności).
+2. **Wybór kategorii w lobby**: `GameEngine` przechowuje `enabledCategoryIds` (domyślnie wszystkie 10, minimum 1). Zarówno ekran TV, jak i telefon Hosta mogą włączać/wyłączać kategorie w `LOBBY` przez zdarzenie `room:set_categories`. Gdy aktywna jest tylko 1 kategoria, silnik pomija fazę `VOTING`.
+3. **Brak powtórek pod rząd**: `GameEngine` zapamiętuje `lastCategoryId` i przekazuje je do `QuestionStore.pickVotingCategories` jako `excludeCategoryId`, dzięki czemu ta sama kategoria nie pojawi się dwa razy pod rząd (o ile dostępna jest więcej niż 1 kategoria).
+
+### Konsekwencje
+- Każda runda z co najmniej 2 wybranymi kategoriami gwarantuje zmianę tematyki.
+- Interfejs TV utrzymuje kompaktowe kafelki kategorii, aby mieściły się w widoku `100dvh` przeglądarek TV (np. TV Bro).
+
+## ADR-003: Warstwa StorageProvider, 48h trwałość sesji i własne bazy pytań
+- **Data**: 2026-12-23
+- **Status**: Zaakceptowane
+
+### Kontekst
+Po uruchomieniu wersji MVP pojawiły się dwie potrzeby: odporność aktywnych pokoi na restart serwera (z automatycznym sprzątaniem starych sesji) oraz możliwość tworzenia i wybierania własnych baz pytań bez ingerencji w plik `data/questions.pl.json`. Jednocześnie architektura zapisu powinna umożliwiać bezbolesną migrację z lokalnego dysku do chmurowego object storage (Cloudflare R2 / Azure Blob Storage) oraz przyszłą autoryzację użytkowników.
+
+### Decyzja
+1. **Abstrakcja `StorageProvider` (`server/storage.ts`)**: Wprowadzono minimalistyczny interfejs klucz–wartość JSON (`getJson`, `putJson`, `delete`, `listKeys`) z implementacją `LocalFileStorage` (atomowy zapis przez plik tymczasowy + `rename`, walidacja ścieżek przed path traversal, automatyczne usuwanie pustych katalogów). Układ kluczy oparty o prefiksy (`sessions/...`, `decks/...`) odwzorowuje bezpośrednio strukturę bucketów S3/R2 i kontenerów Azure Blob.
+2. **48-godzinna trwałość sesji (`server/sessionStore.ts`)**: `GameEngine` eksportuje i odtwarza migawki pokoi (`RoomSnapshot`), zapisywane w folderach dziennych UTC `sessions/YYYY-MM-DD/<ROOM_CODE>.json`. Przy starcie serwera wczytywane są pokoje nie starsze niż 48h, wznawiane są aktywne timery faz, a wygasłe pliki są usuwane przy starcie i cyklicznie co godzinę.
+3. **Własne bazy pytań (`server/deckStore.ts`, `/api/decks`, `/decks`)**: `DeckStore` przechowuje zestawy pytań pod kluczami `decks/<deckId>.json` ze ścisłą walidacją (min. 1 kategoria, min. 1 pytanie, 4 niepuste odpowiedzi, `correctIndex` 0–3) i polem `ownerId` (domyślnie `'local'`, gotowe pod przyszłe konta i subskrypcje). `GameEngine.setActiveDeck` pozwala przełączać aktywną bazę per pokój w fazach `LOBBY` i `PODIUM` (przez zdarzenie Socket.IO `room:set_deck` dostępne dla TV oraz Hosta), zapisuje `activeDeckId` w migawce pokoju i bezpiecznie wraca do domyślnej bazy 200 pytań, jeśli wybrany zestaw został usunięty przed restartem.
+
+### Konsekwencje
+- Restart serwera nie przerywa aktywnej rozgrywki — gracze mogą ponownie połączyć się do istniejącego pokoju z zachowaniem wyników i wybranej bazy pytań.
+- Użytkownicy mogą tworzyć, edytować i usuwać własne zestawy pytań z poziomu widoku `/decks` na komputerze i telefonie oraz wybierać je bezpośrednio w lobby TV/Hosta.
+- Przejście na Cloudflare R2 lub Azure Blob Storage w przyszłości wymaga jedynie dostarczenia nowej klasy implementującej `StorageProvider`, bez zmian w `SessionStore`, `DeckStore` i `GameEngine`.
+
+## ADR-004: Bezhasłowe logowanie e-mail (6-cyfrowy OTP) na StorageProvider + model własności baz pytań
+- **Data**: 2026-12-23
+- **Status**: Zaakceptowane
+
+### Kontekst
+Własne bazy pytań (`/decks`) wymagają przypisania do konkretnego użytkownika oraz ochrony przed modyfikacją lub odczytem prywatnych zestawów przez osoby trzecie, przy zachowaniu zerowych dodatkowych zależności npm, prostego procesu logowania na telefonie oraz pełnej zgodności z warstwą `StorageProvider` (gotową pod migrację na R2/Blob).
+
+### Decyzja
+1. **Bezhasłowy OTP e-mail (`server/authStore.ts`)**:
+   - Rekordy użytkowników zapisywane są pod `auth/users/<userId>.json`, indeks e-mail pod `auth/emails/<sha256(email)>.json`, jednorazowe kody OTP pod `auth/otp/<sha256(email)>.json` (6 cyfr, TTL 10 min, maks. 5 błędnych prób, porównanie `crypto.timingSafeEqual`), a sesje pod `auth/sessions/<sha256(token)>.json` (TTL 30 dni).
+   - Wysyłka e-mail realizowana jest przez natywne `fetch` do API Resend (`RESEND_API_KEY`, `AUTH_FROM_EMAIL`). W środowisku bez `RESEND_API_KEY` kod jest logowany w konsoli i zwracany jako `devCode`, co pozwala testować logowanie od razu lokalnie.
+2. **Sesja w ciasteczku HTTP-only**:
+   - Token sesji przechowywany jest w ciasteczku `wtp_session` (`HttpOnly; Path=/; SameSite=Lax; Max-Age=2592000`, z flagą `Secure` dla połączeń HTTPS), parsowanym bez zewnętrznych bibliotek zarówno w Express (`/api/auth/*`, `/api/decks/*`), jak i w handshake Socket.IO (`room:set_deck`).
+3. **Własność i widoczność baz pytań (`visibility: 'private' | 'public'`)**:
+   - Nowe bazy tworzone przez zalogowanego użytkownika otrzymują `ownerId: user.id` i domyślnie `visibility: 'private'` (z możliwością przełączenia na `'public'`, widoczną również na niezalogowanym TV).
+   - Dotychczasowe bazy z `ownerId === 'local'` bez jawnego pola `visibility` traktowane są jako `'public'`, aby zachować wsteczną kompatybilność.
+   - `POST /api/decks` wymaga zalogowania (`401`), `PUT`/`DELETE /api/decks/:id` wymagają bycia właścicielem (`401`/`403`), a `GET /api/decks`, `GET /api/decks/:id` oraz `room:set_deck` dopuszczają wyłącznie bazy publiczne/legacy oraz prywatne bazy zalogowanego właściciela.
+
+### Konsekwencje
+- Zero nowych zależności npm i pełne przeniesienie danych autoryzacji na `StorageProvider`.
+- Zalogowany Host na telefonie widzi swoje prywatne bazy pytań w lobby i może uruchomić z nich grę na TV bez udostępniania ich publicznie.
+- Użytkownicy chcący korzystać z własnej bazy bezpośrednio na niezalogowanej przeglądarce TV mogą oznaczyć ją jako `Publiczna`.
+
+## ADR-005: Migracja autoryzacji z lokalnego OTP na Clerk (`@clerk/clerk-react` v5 + `@clerk/express` v1)
+- **Data**: 2026-12-23
+- **Status**: Zaakceptowane
+
+### Kontekst
+Tymczasowy mechanizm lokalnego OTP e-mail (`server/authStore.ts`) wymagał utrzymywania własnej infrastruktury wysyłki maili, zarządzania sesjami, ciasteczkami i kodami jednorazowymi. Potrzebne było sprawdzone rozwiązanie produkcyjne obsługujące konta twórców własnych baz pytań, zgodne z Node 18 i zachowujące zerowe tarcie (brak logowania) dla ekranu TV i graczy na telefonach.
+
+### Decyzja
+1. **Zależności zgodne z Node 18**: Zastosowano `@clerk/clerk-react@^5` (Core 2) po stronie klienta oraz `@clerk/express@^1` po stronie backendu, ładowanie konfiguracji przez `dotenv/config` w `server/index.ts` i `envDir: '..'` w `vite.config.ts`. Usunięto `server/authStore.ts`, `server/authStore.test.ts`, endpointy `/api/auth/*` oraz obsługę ciasteczka `wtp_session`.
+2. **Ochrona REST API (`/api/decks`)**: Express używa `clerkMiddleware()` i `getAuth(req).userId`. Klient (`DecksPage`, `PlayerPage`) wysyła nagłówek `Authorization: Bearer <token>` pobrany przez `getToken()` z `useAuth()`. Model uprawnień pozostaje spójny: bazy publiczne i legacy (`ownerId === 'local'`) są dostępne bez logowania, natomiast tworzenie (`POST`) i modyfikacja/usuwanie (`PUT`/`DELETE`) oraz odczyt baz prywatnych wymagają zgodnego `userId`.
+3. **Autoryzacja Socket.IO (`room:set_deck`)**: Zdarzenie `room:set_deck` przyjmuje opcjonalny `token` JWT (wysyłany przez zalogowanego Hosta z `PlayerPage`). Serwer weryfikuje token przy pomocy `verifyToken` z `@clerk/express` (z `CLERK_SECRET_KEY`), uzyskując `payload.sub` jako `userId`, i dopuszcza wybór bazy publicznej/legacy lub prywatnej należącej do tego użytkownika.
+4. **Zerowe tarcie dla graczy i TV**: Widoki `/tv` i `/join` działają w 100% bez logowania. Na stronie głównej dodano dyskretny przycisk logowania / `UserButton` w narożniku, a `/decks` prezentuje komponenty Clerk (`SignInButton`, `SignUpButton`, `UserButton`) dla twórców baz.
+
+### Konsekwencje
+- Usunięto własny kod kryptograficzny i sesyjny, przenosząc zarządzanie tożsamością, sesjami i UI logowania do Clerk.
+- TV i niezalogowani gracze nadal dołączają do gry przez kod QR lub kod pokoju bez zakładania konta.
+- Zalogowany Host na telefonie może pobierać i aktywować swoje prywatne bazy pytań w lobby przez Bearer JWT i weryfikację tokena w `room:set_deck`.
+- Zaktualizowano SDK do **Clerk Core 3** (`@clerk/react` + najnowszy `@clerk/express`, komponent `<Show when="signed-in|signed-out">`) uruchomionego na **Node 24** (`~/.nvm/versions/node/v24.13.0`), ponieważ nowe aplikacje w Clerk wymagają Core 3.
+
+## ADR-006: Ściśle prywatne bazy użytkowników i zgłaszanie do admina
+- **Data**: 2026-12-23
+- **Status**: Zaakceptowane
+
+### Kontekst
+Publiczne udostępnianie baz tworzonych przez użytkowników niosło ryzyko wyświetlania niemoderowanych treści na niezalogowanych ekranach TV. Potrzebny był prostszy i bezpieczniejszy model własności baz pytań z opcjonalną ścieżką zgłoszenia zestawu do moderacji.
+
+### Decyzja
+1. **Brak publicznych baz użytkowników**: Usunięto pole `visibility` z `CustomDeck` i `CustomDeckSummary`. Wszystkie własne bazy pytań są ściśle prywatne i przypisane do `ownerId`:
+   - `GET /api/decks` zwraca `{ decks: [] }` dla niezalogowanych oraz wyłącznie bazy należące do `userId` (`DeckStore.listByOwner`) dla zalogowanych.
+   - `GET/PUT/DELETE /api/decks/:id` oraz `POST /api/decks/:id/submit` wymagają zalogowanego użytkownika będącego właścicielem bazy (`401`/`403`/`404`).
+   - Zdarzenie Socket.IO `room:set_deck` z niepustym `deckId` wymaga zweryfikowanego tokena Clerk, którego `sub === deck.ownerId` (reset do domyślnej bazy 200 pytań przy `deckId: null` pozostaje dostępny dla TV i Hosta).
+2. **Zgłaszanie do admina (`POST /api/decks/:id/submit`)**: Dodano pole `submittedToAdminAt?: number | null` oraz metodę `DeckStore.submitToAdmin(id, ownerId)`, która oznacza bazę jako zgłoszoną i zapisuje rekord moderacyjny w `deck-submissions/<id>.json` na `StorageProvider`.
+3. **UI**: Usunięto przełącznik widoczności z `/decks` i dodano przycisk `📨 Zgłoś do admina` (zmieniający się w `✅ Zgłoszono do admina`). W lobby TV usunięto listę rozwijaną baz pytań i zastąpiono ją kompaktowym znacznikiem aktywnej bazy (`✨ Baza: ...`), gdy Host wybierze własną bazę z telefonu.
+
+### Konsekwencje
+- Ekran TV pozostaje wolny od niemoderowanych treści użytkowników, a jednocześnie wyświetla nazwę aktywnej prywatnej bazy wybranej przez zalogowanego Hosta.
+- Administrator otrzymuje ustrukturyzowaną kolejkę zgłoszeń w `deck-submissions/<id>.json` bez dodatkowej bazy danych.
+
+## ADR-007: Wspólna pula quizów wielu graczy w lobby (`QuestionStore.compose`)
+- **Data**: 2026-12-23
+- **Status**: Zaakceptowane
+
+### Kontekst
+Wcześniejszy model pojedynczej aktywnej bazy (`activeDeckId` / `room:set_deck`) pozwalał jedynie Hostowi zastąpić domyślną pulę pytań jedną własną bazą. W grze imprezowej wielu znajomych może chcieć dorzucić własne prywatne zestawy pytań do wspólnej rozgrywki i połączyć je ze sobą oraz z bazą 200 pytań.
+
+### Decyzja
+1. **Kompozycja puli pytań (`QuestionStore.compose`)**: Wprowadzono `QuestionStore.compose(baseStore, decks)`, który łączy opcjonalną bazę domyślną z listą prywatnych baz `CustomDeck[]`. Kategorie i pytania z baz użytkowników otrzymują przestrzenie nazw `deck:<deckId>:<catId>` oraz `deck:<deckId>:<questionId>`, co eliminuje kolizje identycznie nazwanych kategorii (np. „Film”) między różnymi graczami.
+2. **Stan pokoju i trwałość (`RoomDeckRef`, `addedDecks`, `includeDefaultBank`)**: Zastąpiono `activeDeckId`/`activeDeckName` w `RoomStatePublic` oraz `RoomSnapshot` polami `addedDecks: RoomDeckRef[]` i `includeDefaultBank: boolean` (domyślnie `true`). `GameEngine` udostępnia operacje `addDeckToRoom`, `removeDeckFromRoom` (z automatycznym przywróceniem `includeDefaultBank = true` po usunięciu ostatniej bazy gracza) oraz `setIncludeDefaultBank` (dozwolone wyłączenie tylko przy co najmniej jednej bazie w pokoju). `restoreSnapshots` przyjmuje resolver `(deckId) => CustomDeck | null` i odbudowuje złożony `QuestionStore` po restarcie.
+3. **Zdarzenia Socket.IO per gracz**: Zastąpiono `room:set_deck` zdarzeniami:
+   - `room:add_deck`: dostępne dla każdego gracza w pokoju ze zweryfikowanym JWT Clerk (`sub === deck.ownerId`).
+   - `room:remove_deck`: dostępne dla TV, Hosta lub autora dodanego quizu (`addedByPlayerId`).
+   - `room:set_default_bank`: dostępne dla TV i Hosta (`canControlRoom`).
+4. **UI Lobby i Podium**: Każdy gracz na telefonie widzi kompaktowy panel „✨ Quizy graczy w pokoju” z możliwością dorzucania swoich baz (lub szybkiego logowania modalem Clerk bez opuszczania pokoju) oraz usuwania własnych baz, a ekran TV wyświetla kompaktowe pigułki dodanych quizów i przełącznik domyślnej puli w granicach `100dvh`.
+
+### Konsekwencje
+- Wszyscy gracze w pokoju mogą współtworzyć wspólną pulę pytań bez udostępniania swoich prywatnych baz publicznie.
+- Kolizje nazw i identyfikatorów kategorii/pytań między bazami różnych graczy są konstrukcyjnie wyeliminowane.
+- Migawki 48h w pełni odtwarzają skład wspólnej puli oraz ustawienie bazy domyślnej po restarcie serwera.
+
+
+
+
+

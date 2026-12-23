@@ -1,0 +1,2274 @@
+{
+  "categories": [
+    {
+      "id": "geografia",
+      "name": "Geografia",
+      "emoji": "🌍",
+      "questions": [
+        {
+          "id": "geo-1",
+          "question": "Która rzeka jest najdłuższa w Polsce?",
+          "options": [
+            "Odra",
+            "Wisła",
+            "Warta",
+            "Bug"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "geo-2",
+          "question": "Jak nazywa się stolica Australii?",
+          "options": [
+            "Sydney",
+            "Melbourne",
+            "Canberra",
+            "Perth"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "geo-3",
+          "question": "Który kraj ma największą powierzchnię na świecie?",
+          "options": [
+            "Kanada",
+            "Chiny",
+            "USA",
+            "Rosja"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "geo-4",
+          "question": "Nad jakim morzem leży Chorwacja?",
+          "options": [
+            "Morze Adriatyckie",
+            "Morze Egejskie",
+            "Morze Czarne",
+            "Morze Tyrreńskie"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "geo-5",
+          "question": "Który kontynent jest jednocześnie państwem?",
+          "options": [
+            "Antarktyda",
+            "Australia",
+            "Ameryka Południowa",
+            "Afryka"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "geo-6",
+          "question": "Jak nazywa się najwyższy szczyt Tatr?",
+          "options": [
+            "Rysy",
+            "Kasprowy Wierch",
+            "Gerlach",
+            "Łomnica"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "geo-7",
+          "question": "Które państwo słynie z fiordów?",
+          "options": [
+            "Dania",
+            "Finlandia",
+            "Norwegia",
+            "Holandia"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "geo-8",
+          "question": "Na jakim kontynencie leży pustynia Atakama?",
+          "options": [
+            "Afryka",
+            "Azja",
+            "Australia",
+            "Ameryka Południowa"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "geo-9",
+          "question": "Jak nazywa się stolica Kanady?",
+          "options": [
+            "Ottawa",
+            "Toronto",
+            "Vancouver",
+            "Montreal"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "geo-10",
+          "question": "Który ocean jest największy na Ziemi?",
+          "options": [
+            "Atlantycki",
+            "Indyjski",
+            "Spokojny",
+            "Arktyczny"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "geo-11",
+          "question": "Przez które miasto przepływa rzeka Tamiza?",
+          "options": [
+            "Paryż",
+            "Londyn",
+            "Dublin",
+            "Edynburg"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "geo-12",
+          "question": "Który kraj ma najwięcej wysp na świecie?",
+          "options": [
+            "Indonezja",
+            "Japonia",
+            "Filipiny",
+            "Szwecja"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "geo-13",
+          "question": "Jak nazywa się najgłębsze jezioro świata?",
+          "options": [
+            "Bajkał",
+            "Tanganika",
+            "Wiktoria",
+            "Jezioro Górne"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "geo-14",
+          "question": "W jakim kraju znajduje się wulkan Etna?",
+          "options": [
+            "Grecja",
+            "Hiszpania",
+            "Włochy",
+            "Islandia"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "geo-15",
+          "question": "Która rzeka przepływa przez Kair?",
+          "options": [
+            "Kongo",
+            "Nil",
+            "Niger",
+            "Zambezi"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "geo-16",
+          "question": "Jakie jest najmniejsze państwo świata pod względem powierzchni?",
+          "options": [
+            "Monako",
+            "San Marino",
+            "Liechtenstein",
+            "Watykan"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "geo-17",
+          "question": "Które państwo ma stolicę o nazwie Reykjavik?",
+          "options": [
+            "Islandia",
+            "Grenlandia",
+            "Norwegia",
+            "Estonia"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "geo-18",
+          "question": "Które pasmo górskie oddziela Europę od Azji?",
+          "options": [
+            "Alpy",
+            "Kaukaz",
+            "Ural",
+            "Karpaty"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "geo-19",
+          "question": "Jak nazywa się najwyższy wodospad na świecie (Salto Angel) – w jakim kraju leży?",
+          "options": [
+            "Brazylia",
+            "Wenezuela",
+            "Peru",
+            "Argentyna"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "geo-20",
+          "question": "Przez ile stref czasowych rozciąga się lądowa część Chin (urzędowo)?",
+          "options": [
+            "Jedną",
+            "Trzy",
+            "Pięć",
+            "Siedem"
+          ],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "nauka",
+      "name": "Nauka i Technika",
+      "emoji": "🔬",
+      "questions": [
+        {
+          "id": "sci-1",
+          "question": "Jaki symbol chemiczny ma złoto?",
+          "options": [
+            "Ag",
+            "Au",
+            "Fe",
+            "Zn"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "sci-2",
+          "question": "Która planeta Układu Słonecznego jest najbliżej Słońca?",
+          "options": [
+            "Wenus",
+            "Mars",
+            "Merkury",
+            "Ziemia"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "sci-3",
+          "question": "Ile kości ma dorosły człowiek (w przybliżeniu)?",
+          "options": [
+            "106",
+            "206",
+            "306",
+            "406"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "sci-4",
+          "question": "Co mierzy się w omach (Ω)?",
+          "options": [
+            "Napięcie elektryczne",
+            "Natężenie prądu",
+            "Opór elektryczny",
+            "Moc elektryczną"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "sci-5",
+          "question": "Który gaz stanowi największą część atmosfery Ziemi?",
+          "options": [
+            "Tlen",
+            "Dwutlenek węgla",
+            "Azot",
+            "Argon"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "sci-6",
+          "question": "Kto sformułował teorię względności?",
+          "options": [
+            "Isaac Newton",
+            "Albert Einstein",
+            "Nikola Tesla",
+            "Niels Bohr"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "sci-7",
+          "question": "W jakiej temperaturze (przy normalnym ciśnieniu) wrze woda?",
+          "options": [
+            "90°C",
+            "95°C",
+            "100°C",
+            "110°C"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "sci-8",
+          "question": "Co oznacza skrót HTTP w internecie?",
+          "options": [
+            "HyperText Transfer Protocol",
+            "High Tech Transmission Process",
+            "Home Tool Transfer Program",
+            "Hyperlink Text Tracking Path"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "sci-9",
+          "question": "Jaki metal jest ciekły w temperaturze pokojowej?",
+          "options": [
+            "Ołów",
+            "Rtęć",
+            "Sód",
+            "Glin"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "sci-10",
+          "question": "Która planeta jest najgorętsza w Układzie Słonecznym?",
+          "options": [
+            "Merkury",
+            "Mars",
+            "Jowisz",
+            "Wenus"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "sci-11",
+          "question": "Ile wynosi w przybliżeniu prędkość światła w próżni?",
+          "options": [
+            "300 000 km/s",
+            "30 000 km/s",
+            "150 000 km/s",
+            "3 000 000 km/s"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "sci-12",
+          "question": "Kto wynalazł penicylinę?",
+          "options": [
+            "Louis Pasteur",
+            "Alexander Fleming",
+            "Robert Koch",
+            "Maria Skłodowska-Curie"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "sci-13",
+          "question": "Jaki jest wzór chemiczny soli kuchennej?",
+          "options": [
+            "H2O",
+            "CO2",
+            "NaCl",
+            "HCl"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "sci-14",
+          "question": "Co to jest fotosynteza?",
+          "options": [
+            "Oddychanie zwierząt w nocy",
+            "Rozpad skał pod wpływem światła",
+            "Wytwarzanie związków organicznych przez rośliny ze światła",
+            "Parowanie wody z oceanów"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "sci-15",
+          "question": "Który organ człowieka produkuje insulinę?",
+          "options": [
+            "Wątroba",
+            "Nerki",
+            "Śledziona",
+            "Trzustka"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "sci-16",
+          "question": "Ile bitów znajduje się w jednym bajcie?",
+          "options": [
+            "8",
+            "4",
+            "16",
+            "32"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "sci-17",
+          "question": "Jaką nazwę nosi jednostka częstotliwości?",
+          "options": [
+            "Wolt",
+            "Herc",
+            "Dżul",
+            "Paskal"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "sci-18",
+          "question": "Który pierwiastek ma liczbę atomową 1?",
+          "options": [
+            "Hel",
+            "Lit",
+            "Węgiel",
+            "Wodór"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "sci-19",
+          "question": "Ile księżyców ma Ziemia?",
+          "options": [
+            "1",
+            "2",
+            "0",
+            "3"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "sci-20",
+          "question": "Która witamina jest wytwarzana w skórze pod wpływem słońca?",
+          "options": [
+            "Witamina C",
+            "Witamina B12",
+            "Witamina D",
+            "Witamina K"
+          ],
+          "correctIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "kultura",
+      "name": "Kultura i Film",
+      "emoji": "🎬",
+      "questions": [
+        {
+          "id": "cul-1",
+          "question": "Kto wyreżyserował film „Incepcja”?",
+          "options": [
+            "Steven Spielberg",
+            "Christopher Nolan",
+            "Quentin Tarantino",
+            "Ridley Scott"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "cul-2",
+          "question": "Kto napisał cykl powieści o Wiedźminie?",
+          "options": [
+            "Stanisław Lem",
+            "Andrzej Sapkowski",
+            "Jacek Dukaj",
+            "Remigiusz Mróz"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "cul-3",
+          "question": "Jak nazywa się szkoła magii z serii o Harrym Potterze?",
+          "options": [
+            "Durmstrang",
+            "Beauxbatons",
+            "Hogwart",
+            "Ilvermorny"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "cul-4",
+          "question": "Który polski film zdobył Oscara za najlepszy film nieanglojęzyczny w 2015 r.?",
+          "options": [
+            "Zimna wojna",
+            "Ida",
+            "Boże Ciało",
+            "Katyń"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "cul-5",
+          "question": "Kto namalował obraz „Gwieździsta noc”?",
+          "options": [
+            "Claude Monet",
+            "Pablo Picasso",
+            "Vincent van Gogh",
+            "Salvador Dalí"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "cul-6",
+          "question": "Jak nazywa się główny bohater filmu „Matrix”?",
+          "options": [
+            "Neo",
+            "Morfeusz",
+            "Cypher",
+            "Tank"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "cul-7",
+          "question": "Kto zagrał główną rolę w filmie „Forrest Gump”?",
+          "options": [
+            "Brad Pitt",
+            "Leonardo DiCaprio",
+            "Matt Damon",
+            "Tom Hanks"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "cul-8",
+          "question": "Kto napisał „Pana Tadeusza”?",
+          "options": [
+            "Juliusz Słowacki",
+            "Adam Mickiewicz",
+            "Henryk Sienkiewicz",
+            "Bolesław Prus"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "cul-9",
+          "question": "W jakim mieście toczy się akcja serialu „Przyjaciele” (Friends)?",
+          "options": [
+            "Nowy Jork",
+            "Chicago",
+            "Los Angeles",
+            "Boston"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "cul-10",
+          "question": "Kto namalował „Mona Lisę”?",
+          "options": [
+            "Michał Anioł",
+            "Rafael Santi",
+            "Leonardo da Vinci",
+            "Sandro Botticelli"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "cul-11",
+          "question": "Jak nazywa się smok z „Hobbita” J.R.R. Tolkiena?",
+          "options": [
+            "Balerion",
+            "Glaurung",
+            "Ancalagon",
+            "Smaug"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "cul-12",
+          "question": "Który reżyser stoi za filmami „Pulp Fiction” i „Django”?",
+          "options": [
+            "Quentin Tarantino",
+            "Martin Scorsese",
+            "Guy Ritchie",
+            "David Fincher"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "cul-13",
+          "question": "Ile Oscarów (statuetek) zdobył film „Titanic” z 1997 roku?",
+          "options": [
+            "7",
+            "9",
+            "11",
+            "14"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "cul-14",
+          "question": "Jak nazywa się fikcyjny detektyw stworzony przez Arthura Conana Doyle'a?",
+          "options": [
+            "Herkules Poirot",
+            "Sherlock Holmes",
+            "Philip Marlowe",
+            "Komisarz Maigret"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "cul-15",
+          "question": "Który polski reżyser nakręcił kultowego „Misia”?",
+          "options": [
+            "Andrzej Wajda",
+            "Marek Koterski",
+            "Juliusz Machulski",
+            "Stanisław Bareja"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "cul-16",
+          "question": "Jak nazywa się kraina, do której trafiają dzieci przez szafę u C.S. Lewisa?",
+          "options": [
+            "Narnia",
+            "Śródziemie",
+            "Oz",
+            "Nibylandia"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "cul-17",
+          "question": "Który film animowany Disneya opowiada o lwiątku Simbie?",
+          "options": [
+            "Księga dżungli",
+            "Król Lew",
+            "Tarzan",
+            "Bambi"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "cul-18",
+          "question": "W którym serialu głównym bohaterem jest nauczyciel chemii Walter White?",
+          "options": [
+            "Narcos",
+            "Ozark",
+            "Breaking Bad",
+            "Better Call Saul"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "cul-19",
+          "question": "Kto skomponował muzykę do filmów „Gladiator”, „Incepcja” i „Interstellar”?",
+          "options": [
+            "John Williams",
+            "Ennio Morricone",
+            "Howard Shore",
+            "Hans Zimmer"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "cul-20",
+          "question": "Który aktor wcielił się w Jokera w filmie „Mroczny Rycerz” (2008)?",
+          "options": [
+            "Heath Ledger",
+            "Joaquin Phoenix",
+            "Jack Nicholson",
+            "Jared Leto"
+          ],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "historia",
+      "name": "Historia",
+      "emoji": "🏛️",
+      "questions": [
+        {
+          "id": "his-1",
+          "question": "W którym roku odbyła się bitwa pod Grunwaldem?",
+          "options": [
+            "1385",
+            "1410",
+            "1492",
+            "1525"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "his-2",
+          "question": "Kto był pierwszym królem Polski?",
+          "options": [
+            "Mieszko I",
+            "Bolesław Chrobry",
+            "Kazimierz Wielki",
+            "Władysław Jagiełło"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "his-3",
+          "question": "W którym roku człowiek po raz pierwszy wylądował na Księżycu?",
+          "options": [
+            "1961",
+            "1965",
+            "1969",
+            "1972"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "his-4",
+          "question": "Która cywilizacja zbudowała Machu Picchu?",
+          "options": [
+            "Majowie",
+            "Aztekowie",
+            "Inkowie",
+            "Olmekowie"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "his-5",
+          "question": "W którym roku uchwalono Konstytucję 3 maja?",
+          "options": [
+            "1772",
+            "1791",
+            "1795",
+            "1807"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "his-6",
+          "question": "Jak nazywał się statek, który zatonął w 1912 roku po zderzeniu z górą lodową?",
+          "options": [
+            "Lusitania",
+            "Britannic",
+            "Titanic",
+            "Olympic"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "his-7",
+          "question": "Które miasto było stolicą Polski przed Warszawą?",
+          "options": [
+            "Gniezno",
+            "Poznań",
+            "Kraków",
+            "Gdańsk"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "his-8",
+          "question": "W którym roku upadł mur berliński?",
+          "options": [
+            "1985",
+            "1989",
+            "1991",
+            "1993"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "his-9",
+          "question": "Kto odkrył Amerykę dla Europy w 1492 roku?",
+          "options": [
+            "Krzysztof Kolumb",
+            "Vasco da Gama",
+            "Ferdynand Magellan",
+            "Amerigo Vespucci"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "his-10",
+          "question": "Który polski król „zastał Polskę drewnianą, a zostawił murowaną”?",
+          "options": [
+            "Zygmunt Stary",
+            "Stefan Batory",
+            "Jan III Sobieski",
+            "Kazimierz Wielki"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "his-11",
+          "question": "W którym roku Polska odzyskała niepodległość po zaborach?",
+          "options": [
+            "1918",
+            "1914",
+            "1920",
+            "1921"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "his-12",
+          "question": "Jak nazywała się słynna egipska królowa związana z Juliuszem Cezarem i Markiem Antoniuszem?",
+          "options": [
+            "Nefertiti",
+            "Hatszepsut",
+            "Kleopatra",
+            "Izyda"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "his-13",
+          "question": "Kto dowodził polskim wojskiem podczas odsieczy wiedeńskiej w 1683 roku?",
+          "options": [
+            "Tadeusz Kościuszko",
+            "Jan III Sobieski",
+            "Józef Poniatowski",
+            "Stanisław Żółkiewski"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "his-14",
+          "question": "W którym roku wybuchła II wojna światowa?",
+          "options": [
+            "1937",
+            "1938",
+            "1940",
+            "1939"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "his-15",
+          "question": "Jak nazywał się pierwszy człowiek w kosmosie?",
+          "options": [
+            "Jurij Gagarin",
+            "Neil Armstrong",
+            "Buzz Aldrin",
+            "Mirosław Hermaszewski"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "his-16",
+          "question": "Które imperium zbudowało Koloseum?",
+          "options": [
+            "Greckie",
+            "Rzymskie",
+            "Osmańskie",
+            "Perskie"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "his-17",
+          "question": "W którym roku Polska wstąpiła do Unii Europejskiej?",
+          "options": [
+            "1999",
+            "2001",
+            "2004",
+            "2007"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "his-18",
+          "question": "Kto wynalazł ruchomą czcionkę drukarską w Europie w XV wieku?",
+          "options": [
+            "Leonardo da Vinci",
+            "Mikołaj Kopernik",
+            "Galileusz",
+            "Johannes Gutenberg"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "his-19",
+          "question": "Jak nazywał się chrzest Polski – w którym roku się odbył?",
+          "options": [
+            "966",
+            "1000",
+            "1025",
+            "997"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "his-20",
+          "question": "Kto był pierwszym prezydentem Stanów Zjednoczonych?",
+          "options": [
+            "Abraham Lincoln",
+            "Thomas Jefferson",
+            "George Washington",
+            "Benjamin Franklin"
+          ],
+          "correctIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "sport",
+      "name": "Sport",
+      "emoji": "⚽",
+      "questions": [
+        {
+          "id": "spo-1",
+          "question": "Ile zawodników jednej drużyny przebywa na boisku w meczu piłki nożnej?",
+          "options": [
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "spo-2",
+          "question": "W jakiej dyscyplinie sportu dominuje Iga Świątek?",
+          "options": [
+            "Tenis ziemny",
+            "Siatkówka",
+            "Lekkoatletyka",
+            "Badminton"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "spo-3",
+          "question": "Ile kół znajduje się na fladze olimpijskiej?",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "spo-4",
+          "question": "Jaką długość ma oficjalny bieg maratoński?",
+          "options": [
+            "40 km",
+            "41,5 km",
+            "42,195 km",
+            "45 km"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "spo-5",
+          "question": "Który polski skoczek narciarski ma pseudonim „Orzeł z Wisły”?",
+          "options": [
+            "Kamil Stoch",
+            "Dawid Kubacki",
+            "Piotr Żyła",
+            "Adam Małysz"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "spo-6",
+          "question": "Co ile lat odbywają się letnie igrzyska olimpijskie?",
+          "options": [
+            "Co 4 lata",
+            "Co 2 lata",
+            "Co 3 lata",
+            "Co 5 lat"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "spo-7",
+          "question": "Ile punktów wart jest rzut zza linii 6,75 m (NBA: 7,24 m) w koszykówce?",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "spo-8",
+          "question": "Który kraj wygrał piłkarskie Mistrzostwa Świata 2022 w Katarze?",
+          "options": [
+            "Francja",
+            "Brazylia",
+            "Argentyna",
+            "Chorwacja"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "spo-9",
+          "question": "Z jakiego kraju pochodzi wyścig kolarski Tour de France?",
+          "options": [
+            "Włochy",
+            "Hiszpania",
+            "Belgia",
+            "Francja"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "spo-10",
+          "question": "Ile setów trzeba wygrać, aby zwyciężyć mecz w piłce siatkowej?",
+          "options": [
+            "3",
+            "2",
+            "4",
+            "5"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "spo-11",
+          "question": "Kto strzelił najwięcej goli w historii reprezentacji Polski w piłce nożnej?",
+          "options": [
+            "Włodzimierz Lubański",
+            "Robert Lewandowski",
+            "Grzegorz Lato",
+            "Zbigniew Boniek"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "spo-12",
+          "question": "Jak nazywa się najsłynniejszy turniej tenisowy rozgrywany na trawie w Londynie?",
+          "options": [
+            "Roland Garros",
+            "US Open",
+            "Wimbledon",
+            "Australian Open"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "spo-13",
+          "question": "W którym sporcie używa się terminów „strike” i „spare”?",
+          "options": [
+            "Golf",
+            "Baseball",
+            "Bilard",
+            "Kręgle (bowling)"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "spo-14",
+          "question": "Kto jest rekordzistą świata w biegu na 100 metrów (9,58 s)?",
+          "options": [
+            "Usain Bolt",
+            "Carl Lewis",
+            "Yohan Blake",
+            "Tyson Gay"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "spo-15",
+          "question": "Ile minut trwa regulaminowy czas meczu piłki ręcznej?",
+          "options": [
+            "40 minut",
+            "60 minut",
+            "80 minut",
+            "90 minut"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "spo-16",
+          "question": "Jak nazywa się najwyższa liga koszykówki w USA?",
+          "options": [
+            "NFL",
+            "NHL",
+            "NBA",
+            "MLB"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "spo-17",
+          "question": "Który polski kierowca startował w Formule 1 i wygrał Grand Prix Kanady w 2008 r.?",
+          "options": [
+            "Krzysztof Hołowczyc",
+            "Rafał Sonik",
+            "Kajetan Kajetanowicz",
+            "Robert Kubica"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "spo-18",
+          "question": "Ile figur szachowych ma jeden gracz na początku partii?",
+          "options": [
+            "16",
+            "12",
+            "18",
+            "20"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "spo-19",
+          "question": "Które miasto gościło letnie igrzyska olimpijskie w 2024 roku?",
+          "options": [
+            "Tokio",
+            "Paryż",
+            "Los Angeles",
+            "Londyn"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "spo-20",
+          "question": "Co oznacza żółta kartka w piłce nożnej?",
+          "options": [
+            "Rzut karny",
+            "Wykluczenie z meczu",
+            "Upomnienie zawodnika",
+            "Zmiana bramkarza"
+          ],
+          "correctIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "muzyka",
+      "name": "Muzyka",
+      "emoji": "🎵",
+      "questions": [
+        {
+          "id": "mus-1",
+          "question": "Z jakiego kraju pochodzi zespół ABBA?",
+          "options": [
+            "Norwegia",
+            "Szwecja",
+            "Dania",
+            "Wielka Brytania"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "mus-2",
+          "question": "Ile klawiszy ma standardowy fortepian?",
+          "options": [
+            "76",
+            "88",
+            "64",
+            "92"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "mus-3",
+          "question": "Kto był wokalistą zespołu Queen?",
+          "options": [
+            "Freddie Mercury",
+            "David Bowie",
+            "Elton John",
+            "Mick Jagger"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "mus-4",
+          "question": "Który polski kompozytor urodził się w Żelazowej Woli?",
+          "options": [
+            "Stanisław Moniuszko",
+            "Karol Szymanowski",
+            "Fryderyk Chopin",
+            "Ignacy Jan Paderewski"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "mus-5",
+          "question": "Kto jest nazywany „Królem Popu”?",
+          "options": [
+            "Elvis Presley",
+            "Prince",
+            "Justin Timberlake",
+            "Michael Jackson"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "mus-6",
+          "question": "Ile strun ma klasyczna gitara?",
+          "options": [
+            "6",
+            "4",
+            "5",
+            "8"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "mus-7",
+          "question": "Który zespół nagrał przebój „Bohemian Rhapsody”?",
+          "options": [
+            "The Beatles",
+            "Queen",
+            "Pink Floyd",
+            "Led Zeppelin"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "mus-8",
+          "question": "Z jakiego miasta pochodził zespół The Beatles?",
+          "options": [
+            "Londyn",
+            "Manchester",
+            "Liverpool",
+            "Birmingham"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "mus-9",
+          "question": "Kto śpiewa polski hit „Małomiasteczkowy”?",
+          "options": [
+            "Taco Hemingway",
+            "Sanah",
+            "Krzysztof Zalewski",
+            "Dawid Podsiadło"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "mus-10",
+          "question": "Jak nazywa się najniższy męski głos w śpiewie klasycznym?",
+          "options": [
+            "Bas",
+            "Tenor",
+            "Baryton",
+            "Alt"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "mus-11",
+          "question": "Który kompozytor napisał „Cztery pory roku”?",
+          "options": [
+            "Johann Sebastian Bach",
+            "Antonio Vivaldi",
+            "Wolfgang Amadeus Mozart",
+            "Ludwig van Beethoven"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "mus-12",
+          "question": "Który zespół rockowy wykonuje utwór „Autobiografia”?",
+          "options": [
+            "Lady Pank",
+            "Budka Suflera",
+            "Perfect",
+            "Dżem"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "mus-13",
+          "question": "Z jakiego kraju pochodzi muzyka reggae?",
+          "options": [
+            "Kuba",
+            "Brazylia",
+            "Meksyk",
+            "Jamajka"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "mus-14",
+          "question": "Jak nazywa się słynna nagroda muzyczna w USA w kształcie gramofonu?",
+          "options": [
+            "Grammy",
+            "Oscar",
+            "Emmy",
+            "Tony"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "mus-15",
+          "question": "Kto wykonuje piosenkę „Szampan” i „Ale jazz!”?",
+          "options": [
+            "Daria Zawiałow",
+            "Sanah",
+            "Brodka",
+            "Mela Koteluk"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "mus-16",
+          "question": "Który instrument należy do grupy instrumentów dętych blaszanych?",
+          "options": [
+            "Flet poprzeczny",
+            "Klarnet",
+            "Trąbka",
+            "Obój"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "mus-17",
+          "question": "Kto był liderem zespołu Dżem aż do 1994 roku?",
+          "options": [
+            "Grzegorz Ciechowski",
+            "Kazik Staszewski",
+            "Tomasz Lipiński",
+            "Ryszard Riedel"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "mus-18",
+          "question": "Jak nazywa się coroczny europejski konkurs piosenki organizowany od 1956 r.?",
+          "options": [
+            "Eurowizja",
+            "Opole",
+            "San Remo",
+            "Sopot Festival"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "mus-19",
+          "question": "Który kompozytor stworzył IX Symfonię z „Odą do radości” mimo utraty słuchu?",
+          "options": [
+            "Mozart",
+            "Beethoven",
+            "Brahms",
+            "Schubert"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "mus-20",
+          "question": "Który zespół nagrał kultowy album „The Dark Side of the Moon”?",
+          "options": [
+            "The Rolling Stones",
+            "Metallica",
+            "Pink Floyd",
+            "Nirvana"
+          ],
+          "correctIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "polska",
+      "name": "Polska",
+      "emoji": "🇵🇱",
+      "questions": [
+        {
+          "id": "pol-1",
+          "question": "Ile województw jest w Polsce?",
+          "options": [
+            "14",
+            "16",
+            "18",
+            "12"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "pol-2",
+          "question": "Które miasto w Polsce jest stolicą województwa pomorskiego?",
+          "options": [
+            "Gdańsk",
+            "Gdynia",
+            "Sopot",
+            "Słupsk"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "pol-3",
+          "question": "Jak nazywa się największe jezioro w Polsce?",
+          "options": [
+            "Mamry",
+            "Hańcza",
+            "Śniardwy",
+            "Łebsko"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "pol-4",
+          "question": "Z jakiego miasta pochodzą słynne pierniki?",
+          "options": [
+            "Kraków",
+            "Poznań",
+            "Wrocław",
+            "Toruń"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "pol-5",
+          "question": "Jak nazywa się najwyższy szczyt w Polsce (po polskiej stronie)?",
+          "options": [
+            "Rysy",
+            "Śnieżka",
+            "Babia Góra",
+            "Giewont"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "pol-6",
+          "question": "W którym polskim mieście znajduje się ponad 600 figurek krasnali na ulicach?",
+          "options": [
+            "Gdańsk",
+            "Wrocław",
+            "Poznań",
+            "Lublin"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "pol-7",
+          "question": "Jak nazywa się największy zamek gotycki w Polsce (dawna siedziba Krzyżaków)?",
+          "options": [
+            "Zamek Książ",
+            "Zamek w Niedzicy",
+            "Zamek w Malborku",
+            "Zamek w Ogrodzieńcu"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "pol-8",
+          "question": "Z iloma państwami graniczy Polska?",
+          "options": [
+            "5",
+            "6",
+            "8",
+            "7"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "pol-9",
+          "question": "Które polskie miasto słynie z rogali świętomarcińskich?",
+          "options": [
+            "Poznań",
+            "Kraków",
+            "Bydgoszcz",
+            "Łódź"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "pol-10",
+          "question": "Jak nazywa się słynna kopalnia soli koło Krakowa wpisana na listę UNESCO?",
+          "options": [
+            "Bochnia",
+            "Wieliczka",
+            "Kłodawa",
+            "Inowrocław"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "pol-11",
+          "question": "Które zwierzę jest symbolem Białowieskiego Parku Narodowego?",
+          "options": [
+            "Wilk",
+            "Łoś",
+            "Żubr",
+            "Ryś"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "pol-12",
+          "question": "W którym mieście co roku odbywa się Festiwal Polskiej Piosenki?",
+          "options": [
+            "Sopot",
+            "Kołobrzeg",
+            "Zielona Góra",
+            "Opole"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "pol-13",
+          "question": "Jak nazywa się najdłuższy półwysep w Polsce?",
+          "options": [
+            "Mierzeja Helska",
+            "Mierzeja Wiślana",
+            "Półwysep Westerplatte",
+            "Półwysep Rozewie"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "pol-14",
+          "question": "Które miasto w Polsce jest nazywane „polskim Manchesterem” ze względu na tradycje włókiennicze?",
+          "options": [
+            "Katowice",
+            "Łódź",
+            "Białystok",
+            "Szczecin"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "pol-15",
+          "question": "Jak nazywa się słynna ulica spacerowa w Zakopanem?",
+          "options": [
+            "Monciak",
+            "Floriańska",
+            "Krupówki",
+            "Piotrkowska"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "pol-16",
+          "question": "Który polski serial komediowy rozgrywa się w fikcyjnej wsi Wilkowyje?",
+          "options": [
+            "Świat według Kiepskich",
+            "Miodowe lata",
+            "13 posterunek",
+            "Ranczo"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "pol-17",
+          "question": "Jakie jest najgłębsze jezioro w Polsce?",
+          "options": [
+            "Hańcza",
+            "Śniardwy",
+            "Morskie Oko",
+            "Solina"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "pol-18",
+          "question": "W jakim mieście znajduje się Pałac Kultury i Nauki?",
+          "options": [
+            "Kraków",
+            "Warszawa",
+            "Gdańsk",
+            "Katowice"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "pol-19",
+          "question": "Który kolor znajduje się na górnym pasie flagi Polski?",
+          "options": [
+            "Czerwony",
+            "Niebieski",
+            "Biały",
+            "Żółty"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "pol-20",
+          "question": "Jak nazywa się legendarny potwór mieszkający w jamie pod Wawelem?",
+          "options": [
+            "Bazyliszek",
+            "Warszawska Syrenka",
+            "Duch Gór",
+            "Smok Wawelski"
+          ],
+          "correctIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "przyroda",
+      "name": "Przyroda i Zwierzęta",
+      "emoji": "🐾",
+      "questions": [
+        {
+          "id": "nat-1",
+          "question": "Które zwierzę lądowe jest najszybsze na świecie?",
+          "options": [
+            "Gepard",
+            "Lew",
+            "Antylopa",
+            "Struś"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "nat-2",
+          "question": "Ile serc ma ośmiornica?",
+          "options": [
+            "1",
+            "3",
+            "2",
+            "4"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "nat-3",
+          "question": "Które zwierzę jest największym ssakiem żyjącym na Ziemi?",
+          "options": [
+            "Słoń afrykański",
+            "Orka",
+            "Płetwal błękitny",
+            "Kaszalot"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "nat-4",
+          "question": "Który ptak potrafi latać do tyłu?",
+          "options": [
+            "Jaskółka",
+            "Orzeł",
+            "Sowa",
+            "Koliber"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "nat-5",
+          "question": "Jak nazywa się jedyny ssak zdolny do aktywnego lotu?",
+          "options": [
+            "Nietoperz",
+            "Wiewiórka latająca",
+            "Lotokot",
+            "Pingwin"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "nat-6",
+          "question": "Ile nóg ma pająk?",
+          "options": [
+            "6",
+            "8",
+            "10",
+            "12"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "nat-7",
+          "question": "Z czego żywi się głównie panda wielka?",
+          "options": [
+            "Eukaliptus",
+            "Owoce leśne",
+            "Bambus",
+            "Ryby"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "nat-8",
+          "question": "Na którym kontynencie żyją dziko pingwiny cesarskie?",
+          "options": [
+            "Arktyka",
+            "Australia",
+            "Ameryka Północna",
+            "Antarktyda"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "nat-9",
+          "question": "Jakie drzewo ma owoce zwane żołędziami?",
+          "options": [
+            "Dąb",
+            "Buk",
+            "Klon",
+            "Brzoza"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "nat-10",
+          "question": "Które zwierzę zmienia kolor skóry m.in. w zależności od nastroju i otoczenia?",
+          "options": [
+            "Gekon",
+            "Kameleon",
+            "Iguana",
+            "Waran"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "nat-11",
+          "question": "Jak nazywa się samiec pszczoły miodnej?",
+          "options": [
+            "Robotnica",
+            "Królowa",
+            "Truteń",
+            "Bąk"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "nat-12",
+          "question": "Który wąż jest najdłuższy na świecie?",
+          "options": [
+            "Kobra królewska",
+            "Grzechotnik",
+            "Żmija zygzakowata",
+            "Pyton siatkowy"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "nat-13",
+          "question": "Jakiego koloru jest skóra niedźwiedzia polarnego pod białym futrem?",
+          "options": [
+            "Czarna",
+            "Różowa",
+            "Biała",
+            "Szara"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "nat-14",
+          "question": "Które zwierzę znosi największe jaja?",
+          "options": [
+            "Orzeł bielik",
+            "Struś",
+            "Albatros",
+            "Krokodyl"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "nat-15",
+          "question": "Co wytwarzają pszczoły z nektaru kwiatowego?",
+          "options": [
+            "Wosk",
+            "Pyłek",
+            "Miód",
+            "Żywicę"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "nat-16",
+          "question": "Które zwierzę słynie z budowania tam na rzekach?",
+          "options": [
+            "Wydra",
+            "Piżmak",
+            "Nutria",
+            "Bóbr"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "nat-17",
+          "question": "Ile żołądków (komór żołądka) ma krowa?",
+          "options": [
+            "4",
+            "1",
+            "2",
+            "3"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "nat-18",
+          "question": "Który ssak ma najdłuższą ciążę (około 22 miesięcy)?",
+          "options": [
+            "Wieloryb",
+            "Słoń",
+            "Żyrafa",
+            "Nosorożec"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "nat-19",
+          "question": "Które z poniższych zwierząt jest torbaczem?",
+          "options": [
+            "Borsuk",
+            "Jeż",
+            "Koala",
+            "Leniwiec"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "nat-20",
+          "question": "Jak nazywa się zjawisko zimowego snu niektórych zwierząt (np. jeży, nietoperzy)?",
+          "options": [
+            "Migracja",
+            "Estywacja",
+            "Fotosynteza",
+            "Hibernacja"
+          ],
+          "correctIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "kuchnia",
+      "name": "Kuchnia i Jedzenie",
+      "emoji": "🍕",
+      "questions": [
+        {
+          "id": "foo-1",
+          "question": "Z jakiego kraju pochodzi pizza Margherita?",
+          "options": [
+            "Włochy",
+            "Francja",
+            "Hiszpania",
+            "Grecja"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "foo-2",
+          "question": "Jaki jest główny składnik guacamole?",
+          "options": [
+            "Ogórek",
+            "Awokado",
+            "Groszek",
+            "Szpinak"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "foo-3",
+          "question": "Z jakiej rośliny produkuje się tofu?",
+          "options": [
+            "Ciecierzyca",
+            "Soczewica",
+            "Soja",
+            "Ryż"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "foo-4",
+          "question": "Który ser jest tradycyjnym składnikiem włoskiego tiramisu?",
+          "options": [
+            "Ricotta",
+            "Mozzarella",
+            "Parmezan",
+            "Mascarpone"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "foo-5",
+          "question": "Z jakiego kraju pochodzi zupa ramen (w swojej współczesnej, słynnej formie)?",
+          "options": [
+            "Japonia",
+            "Tajlandia",
+            "Wietnam",
+            "Indie"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "foo-6",
+          "question": "Co jest głównym składnikiem hummusu?",
+          "options": [
+            "Fasola",
+            "Ciecierzyca",
+            "Bób",
+            "Kukurydza"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "foo-7",
+          "question": "Która przyprawa nadaje żółty kolor mieszance curry i ma silne właściwości barwiące?",
+          "options": [
+            "Kmin rzymski",
+            "Kardamon",
+            "Kurkuma",
+            "Kolendra"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "foo-8",
+          "question": "Jak nazywa się tradycyjny polski chłodnik o różowym kolorze?",
+          "options": [
+            "Żurek",
+            "Barszcz biały",
+            "Kwaśnica",
+            "Chłodnik litewski (z botwinki)"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "foo-9",
+          "question": "Z jakiego kraju pochodzi ser feta?",
+          "options": [
+            "Grecja",
+            "Turcja",
+            "Bułgaria",
+            "Włochy"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "foo-10",
+          "question": "Jaki owoc jest głównym składnikiem cydru?",
+          "options": [
+            "Gruszka",
+            "Jabłko",
+            "Winogrono",
+            "Śliwka"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "foo-11",
+          "question": "Która przyprawa jest najdroższa na świecie w przeliczeniu na gram?",
+          "options": [
+            "Wanilia",
+            "Kardamon",
+            "Szafran",
+            "Cynamon"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "foo-12",
+          "question": "Co oznacza włoskie określenie „al dente” przy gotowaniu makaronu?",
+          "options": [
+            "Rozgotowany",
+            "Bez soli",
+            "Na zimno",
+            "Półtwardy (na ząb)"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "foo-13",
+          "question": "Jak nazywa się tradycyjna hiszpańska potrawa z ryżu i szafranu na dużej patelni?",
+          "options": [
+            "Paella",
+            "Risotto",
+            "Tapas",
+            "Gazpacho"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "foo-14",
+          "question": "Z jakich ziaren powstaje czekolada?",
+          "options": [
+            "Kawowca",
+            "Kakaowca",
+            "Wanilii",
+            "Karobu"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "foo-15",
+          "question": "Czym nadziewa się klasyczne pierogi ruskie?",
+          "options": [
+            "Kapustą i grzybami",
+            "Mięsem wołowym",
+            "Ziemniakami, twarogiem i cebulą",
+            "Kaszą gryczaną"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "foo-16",
+          "question": "Jaki smak opisuje japońskie słowo „umami”?",
+          "options": [
+            "Bardzo ostry",
+            "Kwaśno-słodki",
+            "Gorzki",
+            "Esencjonalny / mięsno-bulionowy"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "foo-17",
+          "question": "Który napój powstaje z fermentacji słodkiej herbaty przy użyciu grzybka SCOBY?",
+          "options": [
+            "Kombucha",
+            "Kefir",
+            "Matcha",
+            "Yerba mate"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "foo-18",
+          "question": "Z czego robi się tradycyjny włoski sos pesto alla genovese?",
+          "options": [
+            "Pietruszka i migdały",
+            "Bazylia, orzeszki piniowe, parmezan i oliwa",
+            "Kolendra i orzechy włoskie",
+            "Szpinak i feta"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "foo-19",
+          "question": "Które warzywo jest bazą klasycznego węgierskiego leczo?",
+          "options": [
+            "Bakłażan",
+            "Kapusta",
+            "Papryka i pomidory",
+            "Burak"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "foo-20",
+          "question": "Z jakiego kraju pochodzi deser „crème brûlée”?",
+          "options": [
+            "Włochy",
+            "Belgia",
+            "Szwajcaria",
+            "Francja"
+          ],
+          "correctIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "popkultura",
+      "name": "Gry, Internet i Popkultura",
+      "emoji": "🎮",
+      "questions": [
+        {
+          "id": "pop-1",
+          "question": "Które polskie studio stworzyło gry „Wiedźmin 3” i „Cyberpunk 2077”?",
+          "options": [
+            "CD Projekt Red",
+            "Techland",
+            "11 bit studios",
+            "People Can Fly"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "pop-2",
+          "question": "Jak nazywa się słynny hydraulik w czerwonej czapce z gier Nintendo?",
+          "options": [
+            "Luigi",
+            "Mario",
+            "Wario",
+            "Sonic"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "pop-3",
+          "question": "Która gra pozwala budować światy z sześciennych bloków i walczyć z Creeperami?",
+          "options": [
+            "Roblox",
+            "Terraria",
+            "Minecraft",
+            "Fortnite"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "pop-4",
+          "question": "Kto jest założycielem Facebooka (Meta)?",
+          "options": [
+            "Elon Musk",
+            "Jeff Bezos",
+            "Bill Gates",
+            "Mark Zuckerberg"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "pop-5",
+          "question": "Jakiego koloru jest najsłynniejszy Pokémon – Pikachu?",
+          "options": [
+            "Żółtego",
+            "Niebieskiego",
+            "Czerwonego",
+            "Zielonego"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "pop-6",
+          "question": "Co oznacza internetowy skrót „LOL”?",
+          "options": [
+            "Lots of Love",
+            "Laughing Out Loud",
+            "League of Legends",
+            "Look Over Left"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "pop-7",
+          "question": "W którym roku pojawił się pierwszy iPhone?",
+          "options": [
+            "2004",
+            "2005",
+            "2007",
+            "2010"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "pop-8",
+          "question": "Jak nazywa się główny bohater serii gier „The Legend of Zelda”?",
+          "options": [
+            "Zelda",
+            "Ganon",
+            "Cloud",
+            "Link"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "pop-9",
+          "question": "Który serwis internetowy używał przez lata niebieskiego ptaszka jako logo?",
+          "options": [
+            "Twitter",
+            "Reddit",
+            "Twitch",
+            "Discord"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "pop-10",
+          "question": "Jak nazywa się fikcyjna waluta w grze „The Sims”?",
+          "options": [
+            "Złotówki",
+            "Simoleony",
+            "V-Dolce",
+            "Kredyty"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "pop-11",
+          "question": "W jakiej grze wieloosobowej załoga statku szuka wśród siebie „Impostora”?",
+          "options": [
+            "Fall Guys",
+            "Valorant",
+            "Among Us",
+            "Brawl Stars"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "pop-12",
+          "question": "Jak nazywa się największa na świecie platforma do transmisji gier na żywo należąca do Amazona?",
+          "options": [
+            "Kick",
+            "Vimeo",
+            "Dailymotion",
+            "Twitch"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "pop-13",
+          "question": "Kto stworzył słynną grę „Tetris”?",
+          "options": [
+            "Aleksiej Pażytnow",
+            "Shigeru Miyamoto",
+            "Hideo Kojima",
+            "John Carmack"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "pop-14",
+          "question": "Jak nazywa się seria gier wyścigowych z udziałem postaci Nintendo i rzucaniem skórek od banana?",
+          "options": [
+            "Need for Speed",
+            "Mario Kart",
+            "Gran Turismo",
+            "Forza Horizon"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "pop-15",
+          "question": "Co oznacza skrót „AI” w świecie technologii?",
+          "options": [
+            "Automated Internet",
+            "Advanced Interface",
+            "Artificial Intelligence",
+            "Active Input"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "pop-16",
+          "question": "Która gra z serii GTA rozgrywa się w mieście Los Santos?",
+          "options": [
+            "GTA III",
+            "GTA Vice City",
+            "GTA IV",
+            "GTA V"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "id": "pop-17",
+          "question": "Jak nazywa się najsłynniejszy pies-mem rasy shiba inu („Doge”)?",
+          "options": [
+            "Kabosu",
+            "Hachiko",
+            "Cheems",
+            "Shiba"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "pop-18",
+          "question": "Która konsola do gier została wydana przez firmę Sony?",
+          "options": [
+            "Xbox",
+            "PlayStation",
+            "Switch",
+            "Dreamcast"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "pop-19",
+          "question": "Jak nazywa się komunikator szczególnie popularny wśród graczy, z serwerami i kanałami głosowymi?",
+          "options": [
+            "Slack",
+            "Signal",
+            "Discord",
+            "Telegram"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "pop-20",
+          "question": "Który superbohater Marvela strzela pajęczyną i naprawdę nazywa się Peter Parker?",
+          "options": [
+            "Iron Man",
+            "Batman",
+            "Deadpool",
+            "Spider-Man"
+          ],
+          "correctIndex": 3
+        }
+      ]
+    }
+  ]
+}
