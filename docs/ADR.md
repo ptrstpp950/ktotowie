@@ -134,6 +134,20 @@ Wcześniejszy model pojedynczej aktywnej bazy (`activeDeckId` / `room:set_deck`)
 - Kolizje nazw i identyfikatorów kategorii/pytań między bazami różnych graczy są konstrukcyjnie wyeliminowane.
 - Migawki 48h w pełni odtwarzają skład wspólnej puli oraz ustawienie bazy domyślnej po restarcie serwera.
 
+## ADR-008: Jasny interfejs TV i kontrolera inspirowany Stitch
+- **Data**: 2026-12-23
+- **Status**: Zaakceptowane
+
+### Kontekst
+Projekt Stitch przedstawia spójne, rodzinne studio teleturnieju na telewizorze i telefonach. Istniejąca gra ma dodatkowe fazy i ustawienia, których nie można pominąć przy zmianie wyglądu.
+
+### Decyzja
+Widoki TV i gracza otrzymują jasną paletę, wyraziste obramowania i duże kolorowe karty inspirowane Stitch. Style są ograniczone do tych widoków; dotychczasowe zdarzenia, fazy, przeszkadzajki i konfiguracja quizów pozostają bez zmian. Wynik na telefonie pokazuje miejsce wyliczone z tego samego rankingu co TV.
+
+### Konsekwencje
+- Interfejs pozostaje czytelny na TV i ekranach dotykowych, a istniejące funkcje nie są zastępowane statycznym prototypem.
+- Strona główna i edytor quizów zachowują dotychczasowy wygląd.
+
 
 
 

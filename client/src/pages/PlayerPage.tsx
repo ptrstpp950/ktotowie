@@ -143,12 +143,13 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
     return (
       <main className="studio-stage phone-screen">
         <div className="stage-beams" aria-hidden="true" />
-        <div className="studio-eyebrow" style={{ textAlign: 'center' }}>★ KONTROLER GRACZA ★</div>
+        <div className="studio-eyebrow" style={{ textAlign: 'center' }}>★ KTO TO WIE · KONTROLER GRACZA ★</div>
         <h1 className="brand-title" style={{ fontSize: '2.1rem', textAlign: 'center' }}>
-          DOŁĄCZ DO SHOW
+          Wejdź do studia!
         </h1>
 
         <form className="card" onSubmit={handleJoin}>
+          <p className="join-intro">Wpisz kod i imię, a potem wybierz swojego awatara.</p>
           {error && <div className="error-banner">{error}</div>}
 
           <label>
@@ -202,6 +203,7 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
 
   const myAvatar = getAvatar(me.avatarId);
   const opponents = room.players.filter((p) => p.id !== me.id);
+  const myPlace = [...room.players].sort((a, b) => b.score - a.score).findIndex((p) => p.id === me.id) + 1;
   const hasSlime = slimeBlobs.some(Boolean);
   const hasBombs = bombsLeft.some(Boolean);
 
@@ -526,7 +528,8 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
             </div>
           ) : (
             <div className="phone-answer-wrap">
-              <div style={{ fontWeight: 800, fontSize: '1.05rem', marginBottom: 4 }}>
+              <div className="phone-question">
+                <span className="phone-question-category">{room.currentQuestion.category}</span>
                 {room.currentQuestion.question}
               </div>
 
@@ -607,13 +610,18 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
 
       {(room.phase === 'LEADERBOARD' || room.phase === 'PODIUM') && (
         <div className="card" style={{ textAlign: 'center', marginTop: 16 }}>
-          <div style={{ fontSize: '3rem' }}>{room.phase === 'PODIUM' ? '🏆' : '📊'}</div>
+          <div style={{ fontSize: '3rem' }}>{myAvatar.emoji}</div>
           <h2 style={{ margin: 0 }}>
-            {room.phase === 'PODIUM' ? 'Koniec gry!' : 'Spójrz na tablicę wyników na TV'}
+            {room.phase === 'PODIUM' ? 'Koniec gry!' : `Wyniki po rundzie ${room.round}`}
           </h2>
+          <div className="phone-rank">{myPlace}. miejsce!</div>
           <p style={{ color: 'var(--gold)', fontSize: '1.4rem', fontWeight: 900, margin: 0 }}>
             Twój wynik: {me.score} pkt
           </p>
+          <div className="phone-results-details">
+            <span>W tej rundzie <strong>+{me.lastRoundDelta} pkt</strong></span>
+            <span>Seria <strong>{me.streak} poprawnych</strong></span>
+          </div>
           {room.phase === 'PODIUM' && deckPoolPanel}
           {room.phase === 'PODIUM' && me.isHost && (
             <>

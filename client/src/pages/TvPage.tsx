@@ -168,15 +168,18 @@ export function TvPage() {
       {room.phase === 'LOBBY' && (
         <section className="tv-lobby-grid">
           <div className="tv-qr-card">
-            <div style={{ fontWeight: 800, fontSize: '1.15rem' }}>Zeskanuj telefonem, aby dołączyć</div>
+            <span className="join-step">KROK 1 · POŁĄCZ TELEFONY</span>
+            <h1 className="tv-join-title">Czas na show!</h1>
+            <p className="tv-join-description">Zeskanuj kod telefonem lub wpisz kod pokoju.</p>
             {qrDataUrl && <img className="tv-qr-img" src={qrDataUrl} alt="Kod QR do dołączenia" />}
+            <span className="join-step">KOD POKOJU</span>
             <div className="tv-code-huge">{room.code}</div>
             <div className="tv-url-hint">{effectiveJoinUrl}</div>
           </div>
 
           <div className="tv-players-panel">
             <h1 className="tv-phase-title" style={{ textAlign: 'left' }}>
-              Gracze w pokoju ({room.players.length}/8)
+              Zawodnicy w studiu ({room.players.length}/8)
             </h1>
 
             {room.players.length === 0 ? (
@@ -193,7 +196,7 @@ export function TvPage() {
                         {avatar.emoji}
                       </div>
                       <div className="player-name">{p.name}</div>
-                      <div className="player-sub">{p.isHost ? '👑 Host' : 'Gotowy'}</div>
+                      <div className="player-sub">{!p.connected ? 'Rozłączony' : p.isHost ? '👑 Host' : 'Gotowy'}</div>
                     </div>
                   );
                 })}
@@ -445,7 +448,7 @@ export function TvPage() {
       {room.phase === 'LEADERBOARD' && (
         <section className="tv-center-stage">
           <TimerBar endsAt={room.phaseEndsAt} durationMs={room.phaseDurationMs} />
-          <h1 className="tv-phase-title">📊 Tablica wyników</h1>
+          <h1 className="tv-phase-title">📊 Wyniki po rundzie {room.round}</h1>
           <div className="leaderboard-list">
             {sortedPlayers.map((p, idx) => {
               const avatar = getAvatar(p.avatarId);
