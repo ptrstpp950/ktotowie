@@ -7,4 +7,5 @@ dist-server/
 data/sessions/
 data/auth/
 data/decks/
+data/statistics/
 wget-log

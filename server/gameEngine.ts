@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import type {
   CategoryOption,
   CustomDeck,
@@ -57,6 +58,7 @@ interface RoomInternal {
   selectedCategoryName: string | null;
   lastCategoryId: string | null;
   currentQuestion: QuestionItem | null;
+  statisticsGameId: string | null;
   usedQuestionIds: Set<string>;
   questionStore: QuestionStore;
   includeDefaultBank: boolean;
@@ -96,6 +98,7 @@ export interface RoomSnapshot {
   selectedCategoryName: string | null;
   votingCategories: { id: string; name: string; emoji: string }[];
   currentQuestion: QuestionItem | null;
+  statisticsGameId?: string | null;
   addedDecks?: RoomDeckRef[];
   includeDefaultBank?: boolean;
   createdAt: number;
@@ -106,6 +109,9 @@ export interface EngineCallbacks {
   onStateChange: (roomCode: string, state: RoomStatePublic) => void;
   buildJoinUrl: (roomCode: string) => string;
   onRoomPersist?: (snapshot: RoomSnapshot) => void;
+  onGameStarted?: (id: string, timestamp: number, playerCount: number) => void;
+  onCategoryPlayed?: (id: string, round: number, categoryId: string) => void;
+  onGameCompleted?: (id: string, timestamp: number) => void;
 }
 
 export class GameEngine {
@@ -156,6 +162,7 @@ export class GameEngine {
       selectedCategoryName: null,
       lastCategoryId: null,
       currentQuestion: null,
+      statisticsGameId: null,
       usedQuestionIds: new Set(),
       questionStore: QuestionStore.compose(this.questionStore, []),
       includeDefaultBank: true,
@@ -272,6 +279,7 @@ export class GameEngine {
               options: [...snapshot.currentQuestion.options] as [string, string, string, string]
             }
           : null,
+        statisticsGameId: snapshot.statisticsGameId ?? null,
         usedQuestionIds: new Set(snapshot.usedQuestionIds),
         questionStore: roomQuestionStore,
         includeDefaultBank,
@@ -593,6 +601,8 @@ export class GameEngine {
       return { ok: false, error: 'Potrzebny jest co najmniej 1 gracz.' };
     }
 
+    room.statisticsGameId = randomUUID();
+    this.callbacks.onGameStarted?.(room.statisticsGameId, this.now(), room.players.size);
     room.round = 0;
     room.lastCategoryId = null;
     room.usedQuestionIds.clear();
@@ -621,6 +631,7 @@ export class GameEngine {
     room.selectedCategoryName = null;
     room.lastCategoryId = null;
     room.currentQuestion = null;
+    room.statisticsGameId = null;
     room.usedQuestionIds.clear();
     for (const p of room.players.values()) {
       p.score = 0;
@@ -814,6 +825,9 @@ export class GameEngine {
     }
 
     room.currentQuestion = question;
+    if (room.statisticsGameId) {
+      this.callbacks.onCategoryPlayed?.(room.statisticsGameId, room.round, categoryId);
+    }
     for (const p of room.players.values()) {
       p.answerIndex = null;
       p.answerTimeMs = null;
@@ -859,6 +873,9 @@ export class GameEngine {
     this.clearTimer(room);
 
     if (room.round >= room.totalRounds) {
+      if (room.statisticsGameId) {
+        this.callbacks.onGameCompleted?.(room.statisticsGameId, this.now());
+      }
       this.enterPhase(room, 'PODIUM', 0, null);
     } else {
       this.enterPhase(room, 'LEADERBOARD', PHASE_DURATIONS_MS.LEADERBOARD, () => {
@@ -979,6 +996,7 @@ export class GameEngine {
             options: [...room.currentQuestion.options] as [string, string, string, string]
           }
         : null,
+      statisticsGameId: room.statisticsGameId,
       addedDecks: room.addedDecks.map((d) => ({ ...d.meta })),
       includeDefaultBank: room.includeDefaultBank,
       createdAt: room.createdAt,

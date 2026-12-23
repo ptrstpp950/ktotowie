@@ -10,6 +10,7 @@ import { DeckStore, DeckValidationError } from './deckStore.js';
 import { GameEngine } from './gameEngine.js';
 import { QuestionStore } from './questionStore.js';
 import { SessionStore } from './sessionStore.js';
+import { GameStatsStore } from './gameStatsStore.js';
 import { LocalFileStorage } from './storage.js';
 import { resolveTheme } from '../shared/theme.js';
 import type {
@@ -84,12 +85,28 @@ const questionStore = QuestionStore.loadDefault();
 const storage = new LocalFileStorage(path.resolve(process.cwd(), 'data'));
 const sessionStore = new SessionStore(storage);
 const deckStore = new DeckStore(storage);
+const gameStats = new GameStatsStore(storage);
+const defaultCategoryNames = new Map(questionStore.getCategories().map((c) => [c.id, c.name]));
+
+function logStatsFailure(err: unknown): void {
+  console.error('[gameStats] Failed to save statistics:', err);
+}
 
 const engine = new GameEngine(questionStore, {
   onStateChange: (roomCode, state) => {
     io.to(roomCode).emit('room:state', state);
   },
   buildJoinUrl: (roomCode) => `http://${lanIp}:${PUBLIC_PORT}/join?room=${roomCode}`,
+  onGameStarted: (id, timestamp, playerCount) => {
+    void gameStats.recordStart(id, timestamp, playerCount).catch(logStatsFailure);
+  },
+  onCategoryPlayed: (id, round, categoryId) => {
+    const category = defaultCategoryNames.get(categoryId) ?? 'Własne kategorie';
+    void gameStats.recordCategory(id, round, category).catch(logStatsFailure);
+  },
+  onGameCompleted: (id, timestamp) => {
+    void gameStats.recordCompletion(id, timestamp).catch(logStatsFailure);
+  },
   onRoomPersist: (snapshot) => {
     void sessionStore.save(snapshot).catch((err) => {
       console.error(`[sessionStore] Failed to persist room ${snapshot.code}:`, err);

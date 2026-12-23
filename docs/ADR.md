@@ -181,6 +181,22 @@ Statyczne metadane Open Graph i Twitter Card wskazują obraz 1200×628 oraz publ
 - Przy zmianie publicznej domeny należy zaktualizować adresy w `client/index.html`.
 - Grafika jest niezależna od wybranego motywu gry.
 
+## ADR-012: Lokalne statystyki rozgrywek
+- **Data**: 2026-12-23
+- **Status**: Zaakceptowane
+
+### Decyzja
+Silnik emituje zdarzenia rozpoczęcia i ukończenia gry oraz rozpoczęcia pytania
+w wybranej kategorii. `GameStatsStore` zapisuje je kolejno i atomowo w lokalnym
+`data/statistics/games.json`, z losowym identyfikatorem gry zachowywanym w migawce.
+Plik zawiera liczbę graczy na starcie, ale nie zawiera danych identyfikujących graczy.
+Kategorie własnych quizów są łączone w jedną grupę bez ich nazw.
+
+### Konsekwencje
+- Statystyki są prywatnym plikiem lokalnym, bez endpointu ani zewnętrznej analityki.
+- Powtórzone zdarzenia tej samej gry i rundy nie zwiększają liczników. Statystyki
+  dotyczą jednej instancji serwera; błędy zapisu są logowane, a gra kontynuuje.
+
 
 
 

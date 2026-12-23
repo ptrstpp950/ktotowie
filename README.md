@@ -38,5 +38,21 @@ Domyślnie działa `christmas` (świąteczny); ustaw `APP_THEME=classic`, aby pr
 zwykły wygląd. Po zmianie uruchom ponownie serwer i odśwież otwarte strony.
 Jeśli konfiguracja serwera jest niedostępna, interfejs korzysta z motywu świątecznego.
 
+## Statystyki rozgrywek
+
+Serwer zapisuje `data/statistics/games.json` lokalnie, bez panelu i zewnętrznych usług.
+Plik zawiera liczbę rozpoczętych i ukończonych gier, sumę graczy oraz liczbę graczy
+przy rozpoczęciu każdej gry, a także liczbę rozegranych rund w poszczególnych
+kategoriach domyślnych. Kategorie z własnych quizów są zliczane wspólnie jako
+„Własne kategorie”, bez zapisywania ich nazw. Liczba graczy obejmuje wszystkich
+graczy w pokoju w chwili startu, również rozłączonych.
+
+Zapisywane są losowe identyfikatory gier i daty, ale nie nicki, identyfikatory
+graczy, kody pokoju ani odpowiedzi. Niedokończona gra nie zwiększa licznika
+ukończonych. Plik nie jest publicznie udostępniany ani automatycznie usuwany;
+warto go uwzględnić w kopii zapasowej. Zapis jest przeznaczony dla jednej
+instancji serwera. W razie błędu zapisu gra działa dalej, a błąd pojawia się
+w logu; zdarzenie może wtedy nie zostać zapisane.
+
 ## Dodawanie własnych pytań
 Edytuj plik `data/questions.pl.json` — każda kategoria ma `id`, `name`, `emoji` oraz listę `questions` z polami `id`, `question`, `options` (4 odpowiedzi) i `correctIndex` (`0`–`3`).

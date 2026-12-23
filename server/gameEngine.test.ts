@@ -37,10 +37,60 @@ function createTestStore(): QuestionStore {
 }
 
 describe('GameEngine', () => {
+  it('emits game statistics once per game and resumes tracking after restoring a room', () => {
+    vi.useFakeTimers();
+    const started = vi.fn();
+    const category = vi.fn();
+    const completed = vi.fn();
+    const callbacks = {
+      onStateChange: vi.fn(),
+      buildJoinUrl: (code: string) => `http://localhost/join?room=${code}`,
+      onGameStarted: started,
+      onCategoryPlayed: category,
+      onGameCompleted: completed
+    };
+    const engine = new GameEngine(createTestStore(), callbacks, () => 1_000);
+    const { code } = engine.createRoom('tv');
+    expect(engine.startGame(code).ok).toBe(false);
+    expect(started).not.toHaveBeenCalled();
+    engine.joinRoom(code, 's1', 'p1', 'Gracz', 'wizard');
+    engine.setTotalRounds(code, 1);
+    engine.setEnabledCategories(code, ['cat-a']);
+    engine.startGame(code);
+
+    expect(started).toHaveBeenCalledTimes(1);
+    const gameId = started.mock.calls[0][0];
+    expect(started).toHaveBeenCalledWith(gameId, 1_000, 1);
+    expect(category).toHaveBeenCalledWith(gameId, 1, 'cat-a');
+    const snapshot = engine.exportSnapshots()[0];
+    expect(snapshot.statisticsGameId).toBe(gameId);
+    vi.clearAllTimers();
+
+    const restored = new GameEngine(createTestStore(), callbacks, () => 2_000);
+    restored.restoreSnapshots([snapshot]);
+    expect(started).toHaveBeenCalledTimes(1);
+    expect(category).toHaveBeenCalledTimes(1);
+    restored.joinRoom(code, 's2', 'p1', 'Gracz', 'wizard');
+    restored.submitAnswer(code, 'p1', 1);
+    vi.advanceTimersByTime(5_000);
+    expect(completed).toHaveBeenCalledTimes(1);
+    expect(completed).toHaveBeenCalledWith(gameId, 2_000);
+
+    restored.startGame(code);
+    expect(started).toHaveBeenCalledTimes(2);
+    expect(started.mock.calls[1][0]).not.toBe(gameId);
+    restored.restartToLobby(code);
+    vi.advanceTimersByTime(60_000);
+    expect(completed).toHaveBeenCalledTimes(1);
+    vi.clearAllTimers();
+    vi.useRealTimers();
+  });
+
   it('runs a full 2-player round with voting, power-ups, and speed scoring', () => {
     vi.useFakeTimers();
     let currentTime = 1_000;
     let latestState: RoomStatePublic | null = null;
+    const categoryPlayed = vi.fn();
 
     const engine = new GameEngine(
       createTestStore(),
@@ -48,7 +98,8 @@ describe('GameEngine', () => {
         onStateChange: (_code, state) => {
           latestState = state;
         },
-        buildJoinUrl: (code) => `http://localhost:5173/join?room=${code}`
+        buildJoinUrl: (code) => `http://localhost:5173/join?room=${code}`,
+        onCategoryPlayed: categoryPlayed
       },
       () => currentTime
     );
@@ -76,6 +127,8 @@ describe('GameEngine', () => {
     engine.submitPowerUpTarget(code, 'p2', 'p1');
 
     expect(latestState!.phase).toBe('QUESTION');
+    expect(categoryPlayed).toHaveBeenCalledOnce();
+    expect(categoryPlayed.mock.calls[0][2]).toBe(chosenCat);
     const victimP2 = latestState!.players.find((p) => p.id === 'p2')!;
     expect(victimP2.incomingPowerUps).toHaveLength(1);
     expect(victimP2.incomingPowerUps[0].fromPlayerId).toBe('p1');
