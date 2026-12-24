@@ -384,6 +384,9 @@ html[data-theme='christmas'] .decks-page button {
 }
 
 html[data-theme='christmas'] .decks-page .decks-title {
+  background: none;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: var(--xmas-ink);
   color: var(--xmas-ink);
   text-shadow: none;
 }

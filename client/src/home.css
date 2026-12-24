@@ -1,6 +1,7 @@
 .home-page {
   min-height: 100vh;
   padding: 18px 24px 32px;
+  overflow-x: clip;
   color: #18251e;
   font-family: 'DM Sans', system-ui, sans-serif;
 }
@@ -461,10 +462,39 @@
   margin-top: 22px;
 }
 
+.home-intro > *,
+.home-how li > div {
+  min-width: 0;
+}
+
+.home-how code {
+  overflow-wrap: anywhere;
+}
+
+.mcp-quick-setup {
+  margin-top: 20px;
+}
+
+.mcp-quick-setup > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mcp-quick-setup strong {
+  font-size: 1rem;
+}
+
+.mcp-quick-setup span {
+  overflow-wrap: anywhere;
+}
+
 .mcp-client-card {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
   padding: 20px;
   border: 2px solid #18251e;
   border-bottom-width: 5px;
@@ -586,4 +616,40 @@
 @media (max-width: 900px) {
   .mcp-clients-grid { grid-template-columns: 1fr; }
   .mcp-tools-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .mcp-endpoint-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mcp-endpoint-code {
+    flex: none;
+    font-size: 0.85rem;
+    padding: 4px 6px;
+  }
+  .mcp-endpoint-copy {
+    width: 100%;
+    text-align: center;
+  }
+  .mcp-client-card {
+    padding: 16px;
+  }
+  .mcp-json-snippet {
+    max-width: 100%;
+    font-size: 0.74rem;
+  }
+  .mcp-prompt-chip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    font-size: 0.92rem;
+  }
+  .mcp-tool-item {
+    min-width: 0;
+  }
+  .mcp-tool-item code {
+    overflow-wrap: anywhere;
+  }
 }
