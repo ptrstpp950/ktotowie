@@ -1,5 +1,6 @@
-import { Show, SignInButton, UserButton } from '@clerk/react';
+import { Show, UserButton } from '@clerk/react';
 import { useRef } from 'react';
+import { UnifiedAuthModalButton } from '../components/UnifiedEmailAuth';
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
@@ -26,7 +27,11 @@ const FAQ = [
   },
   {
     question: 'Czy mogę grać własnymi pytaniami?',
-    answer: 'Tak. Zalogowani gracze mogą tworzyć własne quizy i dodawać je do wspólnej puli pokoju.'
+    answer: 'Tak. Zalogowani gracze mogą tworzyć własne quizy w Studio Pytań (/decks) i dodawać je do wspólnej puli pokoju.'
+  },
+  {
+    question: 'Czy mogę generować i dodawać pytania przez AI (Claude, ChatGPT, MCP)?',
+    answer: 'Tak! Wystawiamy zdalny serwer MCP pod adresem https://ktotowie.pl/mcp z logowaniem OAuth 2.1. Wystarczy wkleić ten adres w Claude, ChatGPT, Cursorze lub Copilocie, zalogować się swoim mailem i poprosić AI o utworzenie quizu — pytania trafią prosto na Twoje konto.'
   },
   {
     question: 'Co zrobić, jeśli telefon nie może się połączyć?',
@@ -49,13 +54,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <span>KTO TO WIE</span>
           </div>
           <div className="home-nav-actions">
+            <button type="button" className="mcp-nav-link" onClick={() => onNavigate('/mcp')}>
+              AI / MCP
+            </button>
             <a href="#faq">FAQ</a>
             {HAS_CLERK && (
               <>
                 <Show when="signed-out">
-                  <SignInButton mode="modal">
-                    <button type="button" className="home-login">Zaloguj się</button>
-                  </SignInButton>
+                  <UnifiedAuthModalButton className="home-login">
+                    Zaloguj się
+                  </UnifiedAuthModalButton>
                 </Show>
                 <Show when="signed-in">
                   <UserButton />
@@ -77,6 +85,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <span>📺 Jeden ekran</span>
               <span>📱 Telefony w dłoń</span>
               <span>🎉 Do 8 graczy</span>
+              <span>🤖 Własne quizy przez AI (MCP)</span>
             </div>
           </div>
           <div className="home-how">
@@ -107,8 +116,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <span className="home-launch-arrow" aria-hidden="true">→</span>
             </button>
           </div>
-          <button type="button" className="home-decks-link" onClick={() => onNavigate('/decks')}>
-            ✨ Własne bazy pytań <span aria-hidden="true">→</span>
+          <button type="button" className="home-launch home-launch-decks" onClick={() => onNavigate('/decks')}>
+            <span className="home-launch-icon" aria-hidden="true">✨</span>
+            <span className="home-launch-content">
+              <strong>Własne bazy pytań</strong>
+              <small>Twórz quizy ręcznie lub przez AI (MCP)</small>
+            </span>
+            <span className="home-launch-arrow" aria-hidden="true">→</span>
           </button>
         </section>
 

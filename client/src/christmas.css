@@ -97,6 +97,13 @@ html[data-theme='christmas'] .tv-brand-pill::after {
   white-space: nowrap;
 }
 
+@media (max-width: 760px) {
+  html[data-theme='christmas'] .home-logo::after,
+  html[data-theme='christmas'] .tv-brand-pill::after {
+    display: none;
+  }
+}
+
 /* HomePage & McpGuidePage */
 html[data-theme='christmas'] .home-kicker {
   background: var(--xmas-gold);
@@ -110,7 +117,6 @@ html[data-theme='christmas'] .home-kicker::after {
 
 html[data-theme='christmas'] .home-intro h1 span,
 html[data-theme='christmas'] .home-section-label,
-html[data-theme='christmas'] .home-decks-link,
 html[data-theme='christmas'] .home-faq summary span,
 html[data-theme='christmas'] .mcp-nav-link:hover,
 html[data-theme='christmas'] .mcp-tool-item code,
@@ -191,6 +197,20 @@ html[data-theme='christmas'] .home-launch-phone small {
 
 html[data-theme='christmas'] .home-launch-phone .home-launch-icon {
   background: var(--xmas-surface);
+}
+
+html[data-theme='christmas'] .home-launch-decks {
+  background: var(--xmas-surface-low);
+  border-color: var(--xmas-ink);
+  color: var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .home-launch-decks small {
+  color: var(--xmas-muted);
+}
+
+html[data-theme='christmas'] .home-launch-decks .home-launch-icon {
+  background: var(--xmas-cranberry-soft);
 }
 
 html[data-theme='christmas'] .home-use-tv,
