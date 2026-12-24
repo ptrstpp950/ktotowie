@@ -1,110 +1,301 @@
+/* Stitch Christmas Edition Design System (design-systems/swiateczna/tailwind.config.js)
+ * Applies uniformly across Home, TV, Player, /decks, /mcp, and UnifiedEmailAuth modal.
+ */
 html[data-theme='christmas'] {
-  --gold: #f3cb73;
-  --gold-bright: #ffe4a8;
-  --muted: #c7d9cb;
-  --bg-panel: rgba(15, 54, 41, 0.94);
+  --xmas-bg: #fcf8f2;
+  --xmas-surface: #ffffff;
+  --xmas-surface-low: #f7f1e7;
+  --xmas-surface-mid: #f1e9dc;
+  --xmas-surface-high: #ebe1d2;
+  --xmas-ink: #1e1916;
+  --xmas-muted: #4d423a;
+  --xmas-outline: #7a6c61;
+  --xmas-outline-soft: #cfc3b4;
+  --xmas-pine: #124e3b;
+  --xmas-pine-hover: #1c6b52;
+  --xmas-pine-soft: #c8f5e3;
+  --xmas-cranberry: #a61c2b;
+  --xmas-cranberry-hover: #8a1623;
+  --xmas-cranberry-bright: #d12c3d;
+  --xmas-cranberry-soft: #ffe4e6;
+  --xmas-winter: #1d4e89;
+  --xmas-winter-soft: #e2eeff;
+  --xmas-gold: #e59a1a;
+  --xmas-gold-soft: #f9e4b3;
+
+  --text: var(--xmas-ink);
+  --muted: var(--xmas-muted);
+  --gold: var(--xmas-cranberry);
+  --gold-bright: var(--xmas-gold);
+  --cyan: var(--xmas-winter);
+  --bg-panel: var(--xmas-surface);
 }
 
+/* Shared warm Christmas stage background (all pages) */
 html[data-theme='christmas'] .home-page .stage-beams,
 html[data-theme='christmas'] .tv-screen .stage-beams,
-html[data-theme='christmas'] .phone-screen .stage-beams {
-  background-color: #f8f6ec;
+html[data-theme='christmas'] .phone-screen .stage-beams,
+html[data-theme='christmas'] .decks-page .stage-beams {
+  background-color: var(--xmas-bg);
   background-image:
-    radial-gradient(ellipse 55% 40% at 8% 0%, rgba(166, 42, 52, 0.12), transparent 70%),
-    radial-gradient(ellipse 60% 45% at 95% 0%, rgba(12, 104, 72, 0.17), transparent 70%),
-    radial-gradient(circle, rgba(20, 92, 63, 0.12) 1.5px, transparent 2px),
-    radial-gradient(circle, rgba(174, 48, 57, 0.10) 1.5px, transparent 2px);
-  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
-  background-position: 0 0, 0 0, 0 0, 16px 16px;
+    radial-gradient(ellipse 65% 45% at 10% 0%, rgba(229, 154, 26, 0.16), transparent 70%),
+    radial-gradient(ellipse 65% 45% at 90% 0%, rgba(18, 78, 59, 0.13), transparent 70%),
+    radial-gradient(rgba(166, 28, 43, 0.08) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(229, 154, 26, 0.14) 2px, transparent 2px);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 44px 44px;
+  background-position: 0 0, 0 0, 0 0, 14px 18px;
 }
 
+html[data-theme='christmas'] .decks-page .stage-beams::before,
+html[data-theme='christmas'] .decks-page .stage-beams::after {
+  display: none;
+}
+
+/* Shared text ink across all pages */
+html[data-theme='christmas'] .home-page,
+html[data-theme='christmas'] .tv-screen,
+html[data-theme='christmas'] .phone-screen,
+html[data-theme='christmas'] .decks-page {
+  color: var(--xmas-ink);
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+/* Top bars with festive garland/cranberry accent */
 html[data-theme='christmas'] .home-nav,
 html[data-theme='christmas'] .tv-header,
-html[data-theme='christmas'] .phone-topbar {
-  border-color: #234532;
-  border-top: 5px solid #a62a34;
+html[data-theme='christmas'] .phone-topbar,
+html[data-theme='christmas'] .decks-header {
+  background: var(--xmas-surface);
+  border: 2px solid var(--xmas-ink);
+  border-bottom-width: 4px;
+  border-top: 5px solid var(--xmas-cranberry);
+  border-radius: 16px;
+  box-shadow: none;
 }
 
 html[data-theme='christmas'] .home-logo-icon,
 html[data-theme='christmas'] .tv-brand-star {
-  background: #eabf66;
+  background: var(--xmas-gold);
+  border: 2px solid var(--xmas-ink);
+  border-bottom-width: 4px;
+  color: var(--xmas-ink);
 }
 
 html[data-theme='christmas'] .home-logo::after,
 html[data-theme='christmas'] .tv-brand-pill::after {
-  content: '✦ ❄';
-  color: #a62a34;
-  font-size: 0.8rem;
-  letter-spacing: 0;
+  content: '✦ Edycja Świąteczna';
+  margin-left: 6px;
+  padding: 2px 9px;
+  background: var(--xmas-cranberry);
+  border: 2px solid var(--xmas-ink);
+  border-radius: 999px;
+  color: #fff;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
+/* HomePage & McpGuidePage */
 html[data-theme='christmas'] .home-kicker {
-  background: #a62a34;
-  border-color: #64232b;
-  color: #fff;
+  background: var(--xmas-gold);
+  border-color: var(--xmas-ink);
+  color: var(--xmas-ink);
 }
 
 html[data-theme='christmas'] .home-kicker::after {
-  content: '  ✦  ŚWIĄTECZNE GRANIE';
+  content: '  •  WIGILIA 2026';
 }
 
 html[data-theme='christmas'] .home-intro h1 span,
 html[data-theme='christmas'] .home-section-label,
 html[data-theme='christmas'] .home-decks-link,
-html[data-theme='christmas'] .home-faq summary span {
-  color: #a12733;
+html[data-theme='christmas'] .home-faq summary span,
+html[data-theme='christmas'] .mcp-nav-link:hover,
+html[data-theme='christmas'] .mcp-tool-item code,
+html[data-theme='christmas'] .mcp-endpoint-code {
+  color: var(--xmas-cranberry);
 }
 
-html[data-theme='christmas'] .home-how,
-html[data-theme='christmas'] .tv-screen .tv-qr-card {
-  background: #dcecdf;
-  border-color: #234532;
+html[data-theme='christmas'] .home-login {
+  background: var(--xmas-surface-low);
+  border-color: var(--xmas-ink);
+  color: var(--xmas-ink);
 }
 
-html[data-theme='christmas'] .home-how li > span,
-html[data-theme='christmas'] .home-intro-tags span {
-  background: #fffaf0;
-  border-color: #234532;
+html[data-theme='christmas'] .home-login:hover {
+  background: var(--xmas-surface-mid);
+}
+
+html[data-theme='christmas'] .home-how {
+  background: var(--xmas-pine);
+  border-color: var(--xmas-ink);
+  color: #fff;
+}
+
+html[data-theme='christmas'] .home-how .home-section-label {
+  color: var(--xmas-gold);
+}
+
+html[data-theme='christmas'] .home-how small {
+  color: var(--xmas-pine-soft);
+}
+
+html[data-theme='christmas'] .home-how code {
+  color: var(--xmas-gold-soft);
 }
 
 html[data-theme='christmas'] .home-how li > span {
-  background: #f5dfb0;
+  background: var(--xmas-gold);
+  border-color: var(--xmas-ink);
+  color: var(--xmas-ink);
 }
 
-html[data-theme='christmas'] .home-launch-tv { background: #dbeade; }
-html[data-theme='christmas'] .home-launch-phone { background: #f7ded8; }
-html[data-theme='christmas'] .home-launch-phone .home-launch-icon { background: #f5dfb0; }
+html[data-theme='christmas'] .home-intro-tags span {
+  background: var(--xmas-surface-low);
+  border-color: var(--xmas-ink);
+  color: var(--xmas-ink);
+}
+
 html[data-theme='christmas'] .home-play,
 html[data-theme='christmas'] .home-faq details,
-html[data-theme='christmas'] .home-tv-dialog {
-  background: #fffdf5;
-  border-color: #234532;
+html[data-theme='christmas'] .home-tv-dialog,
+html[data-theme='christmas'] .mcp-endpoint-box {
+  background: var(--xmas-surface);
+  border-color: var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .home-launch-tv {
+  background: var(--xmas-pine);
+  color: #fff;
+}
+
+html[data-theme='christmas'] .home-launch-tv small {
+  color: var(--xmas-pine-soft);
+}
+
+html[data-theme='christmas'] .home-launch-tv .home-launch-icon {
+  background: var(--xmas-gold);
+  color: var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .home-launch-phone {
+  background: var(--xmas-gold);
+  color: var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .home-launch-phone small {
+  color: #3a2d1b;
+}
+
+html[data-theme='christmas'] .home-launch-phone .home-launch-icon {
+  background: var(--xmas-surface);
 }
 
 html[data-theme='christmas'] .home-use-tv,
-html[data-theme='christmas'] .tv-screen .btn-primary,
-html[data-theme='christmas'] .phone-screen .btn-primary {
-  background: #a62a34;
-  border-color: #64232b;
+html[data-theme='christmas'] .mcp-endpoint-copy {
+  background: var(--xmas-pine);
+  border-color: var(--xmas-ink);
   color: #fff;
 }
 
 html[data-theme='christmas'] .home-use-tv:hover,
-html[data-theme='christmas'] .tv-screen .btn-primary:hover,
-html[data-theme='christmas'] .phone-screen .btn-primary:hover {
-  background: #85232c;
+html[data-theme='christmas'] .mcp-endpoint-copy:hover {
+  background: var(--xmas-pine-hover);
 }
 
+html[data-theme='christmas'] .mcp-client-card--mint {
+  background: #e2f3ea;
+  border-color: var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .mcp-client-card--gold {
+  background: var(--xmas-gold-soft);
+  border-color: var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .mcp-client-card--sky {
+  background: var(--xmas-winter-soft);
+  border-color: var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .mcp-prompt-chip,
+html[data-theme='christmas'] .mcp-tool-item {
+  background: var(--xmas-surface-low);
+  border-color: var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .mcp-prompt-chip:hover {
+  background: var(--xmas-surface-mid);
+}
+
+html[data-theme='christmas'] .mcp-prompt-chip small {
+  color: var(--xmas-pine);
+  border-color: var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .home-footer {
+  border-top-color: var(--xmas-outline-soft);
+  color: var(--xmas-pine);
+}
+
+/* TV & Phone Controller */
 html[data-theme='christmas'] .tv-screen,
 html[data-theme='christmas'] .phone-screen {
-  --gold: #8d2931;
-  --gold-bright: #8d2931;
-  --muted: #52665a;
-  --opt-0: #d5e9d8;
-  --opt-1: #f6e1ac;
-  --opt-2: #d8e7e5;
-  --opt-3: #f3d7d1;
+  --text: var(--xmas-ink);
+  --muted: var(--xmas-muted);
+  --gold: var(--xmas-cranberry);
+  --gold-bright: var(--xmas-gold);
+  --opt-0: #e2eeff;
+  --opt-1: #ffe4e6;
+  --opt-2: #d8f2e7;
+  --opt-3: #f9e4b3;
+  --opt-0-shadow: var(--xmas-ink);
+  --opt-1-shadow: var(--xmas-ink);
+  --opt-2-shadow: var(--xmas-ink);
+  --opt-3-shadow: var(--xmas-ink);
+}
+
+/* Stitch TV Lobby Pine-Green Join Card with white Room Code card */
+html[data-theme='christmas'] .tv-screen .tv-qr-card {
+  background: var(--xmas-pine);
+  border-color: var(--xmas-ink);
+  color: #fff;
+}
+
+html[data-theme='christmas'] .tv-screen .tv-qr-card .join-step,
+html[data-theme='christmas'] .tv-screen .tv-qr-card .tv-url-label {
+  color: var(--xmas-pine-soft);
+}
+
+html[data-theme='christmas'] .tv-screen .tv-qr-card .tv-code-huge {
+  display: inline-block;
+  padding: 6px 18px;
+  background: var(--xmas-surface);
+  border: 2px solid var(--xmas-ink);
+  border-bottom-width: 4px;
+  border-radius: 12px;
+  color: var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .tv-screen .btn-primary,
+html[data-theme='christmas'] .phone-screen .btn-primary {
+  background: var(--xmas-pine);
+  border-color: var(--xmas-ink);
+  color: #fff;
+}
+
+html[data-theme='christmas'] .tv-screen .btn-primary:hover,
+html[data-theme='christmas'] .phone-screen .btn-primary:hover {
+  background: var(--xmas-pine-hover);
+}
+
+html[data-theme='christmas'] .tv-screen .btn-secondary,
+html[data-theme='christmas'] .phone-screen .btn-secondary {
+  background: var(--xmas-surface);
+  border-color: var(--xmas-ink);
+  color: var(--xmas-ink);
 }
 
 html[data-theme='christmas'] .tv-screen .tv-code-pill,
@@ -112,16 +303,16 @@ html[data-theme='christmas'] .tv-screen .tv-badge,
 html[data-theme='christmas'] .phone-screen .phone-score-pill,
 html[data-theme='christmas'] .tv-screen .timer-clock,
 html[data-theme='christmas'] .phone-screen .timer-clock {
-  background: #f5dfb0;
-  color: #27382b;
+  background: var(--xmas-gold-soft);
+  border-color: var(--xmas-ink);
+  color: var(--xmas-ink);
 }
 
-html[data-theme='christmas'] .tv-screen .tv-code-huge,
 html[data-theme='christmas'] .tv-screen .tv-room-code,
 html[data-theme='christmas'] .phone-screen .studio-eyebrow,
 html[data-theme='christmas'] .phone-screen .phone-rank,
 html[data-theme='christmas'] .phone-screen .phone-question-category {
-  color: #9c2732;
+  color: var(--xmas-cranberry);
 }
 
 html[data-theme='christmas'] .tv-screen .round-chip.active,
@@ -129,47 +320,185 @@ html[data-theme='christmas'] .phone-screen .round-chip.active,
 html[data-theme='christmas'] .tv-screen .cat-chip.active,
 html[data-theme='christmas'] .phone-screen .cat-chip.active,
 html[data-theme='christmas'] .phone-screen .avatar-btn.selected {
-  background: #d4e9d8;
-  border-color: #315d3d;
-  color: #173c2a;
+  background: var(--xmas-pine);
+  border-color: var(--xmas-ink);
+  color: #fff;
 }
 
 html[data-theme='christmas'] .tv-screen .timer-fill,
 html[data-theme='christmas'] .phone-screen .timer-fill,
 html[data-theme='christmas'] .tv-screen .vote-bar-fill {
-  background: #a62a34;
+  background: var(--xmas-cranberry);
 }
 
-html[data-theme='christmas'] .tv-screen .vote-card:nth-child(4n + 1) { background: #d9eada; }
-html[data-theme='christmas'] .tv-screen .vote-card:nth-child(4n + 2) { background: #f7e4b7; }
-html[data-theme='christmas'] .tv-screen .vote-card:nth-child(4n + 3) { background: #f4dcd5; }
-html[data-theme='christmas'] .tv-screen .vote-card:nth-child(4n + 4) { background: #e0ede7; }
-html[data-theme='christmas'] .tv-screen .leaderboard-row.first { background: #f7e4b7; }
-html[data-theme='christmas'] .tv-screen .status-pill.done { background: #d9eada; }
-html[data-theme='christmas'] .tv-screen .place-1 .podium-block { background: #eabf66; }
+html[data-theme='christmas'] .tv-screen .vote-card:nth-child(4n + 1) { background: #e2eeff; }
+html[data-theme='christmas'] .tv-screen .vote-card:nth-child(4n + 2) { background: #ffe4e6; }
+html[data-theme='christmas'] .tv-screen .vote-card:nth-child(4n + 3) { background: #d8f2e7; }
+html[data-theme='christmas'] .tv-screen .vote-card:nth-child(4n + 4) { background: #f9e4b3; }
+html[data-theme='christmas'] .tv-screen .leaderboard-row.first { background: var(--xmas-gold-soft); }
+html[data-theme='christmas'] .tv-screen .status-pill.done { background: #d8f2e7; color: var(--xmas-pine); }
+html[data-theme='christmas'] .tv-screen .place-1 .podium-block { background: var(--xmas-gold); }
 
-html[data-theme='christmas'] .decks-page .stage-beams {
-  background:
-    radial-gradient(circle at 20% 0%, rgba(158, 39, 51, 0.3), transparent 45%),
-    radial-gradient(circle at 80% 0%, rgba(23, 112, 73, 0.35), transparent 45%),
-    #102a20;
+/* DecksPage (/decks) — unified to the same warm light Christmas studio theme */
+html[data-theme='christmas'] .decks-page {
+  --text: var(--xmas-ink);
+  --muted: var(--xmas-muted);
+  --gold: var(--xmas-cranberry);
+  --gold-bright: var(--xmas-gold);
 }
 
-html[data-theme='christmas'] .decks-page .stage-beams::before,
-html[data-theme='christmas'] .decks-page .stage-beams::after { display: none; }
+html[data-theme='christmas'] .decks-page .decks-header {
+  padding: 14px 18px;
+}
+
+html[data-theme='christmas'] .decks-page .studio-eyebrow {
+  color: var(--xmas-cranberry);
+}
+
+html[data-theme='christmas'] .decks-page .decks-title,
+html[data-theme='christmas'] .decks-page h1,
+html[data-theme='christmas'] .decks-page h2,
+html[data-theme='christmas'] .decks-page h3,
+html[data-theme='christmas'] .decks-page button {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+}
+
+html[data-theme='christmas'] .decks-page .decks-title {
+  color: var(--xmas-ink);
+  text-shadow: none;
+}
 
 html[data-theme='christmas'] .decks-page .card {
-  background: linear-gradient(180deg, #1d5039, #123426);
-  border-color: #d8b260;
+  background: var(--xmas-surface);
+  color: var(--xmas-ink);
+  border: 2px solid var(--xmas-ink);
+  border-bottom-width: 5px;
+  border-radius: 18px;
+  box-shadow: none;
+}
+
+html[data-theme='christmas'] .decks-page .mcp-promo-card {
+  background: var(--xmas-surface-low);
+  border-color: var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .decks-page .mcp-promo-badge {
+  background: var(--xmas-gold);
+  border-color: var(--xmas-ink);
+  color: var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .decks-page .mcp-url-code {
+  background: var(--xmas-surface);
+  border: 2px solid var(--xmas-ink);
+  color: var(--xmas-pine);
+  font-family: 'Spline Sans Mono', monospace;
+}
+
+html[data-theme='christmas'] .decks-page .mcp-promo-tools code {
+  background: var(--xmas-surface-mid);
+  color: var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .decks-page .decks-user-badge,
+html[data-theme='christmas'] .decks-page .deck-stat-pill {
+  background: var(--xmas-surface-low);
+  border: 1.5px solid var(--xmas-ink);
+  color: var(--xmas-ink);
 }
 
 html[data-theme='christmas'] .decks-page .btn-primary {
-  background: #a62a34;
+  background: var(--xmas-pine);
   color: #fff;
-  box-shadow: 0 6px 0 #65212a;
+  border: 2px solid var(--xmas-ink);
+  border-bottom-width: 4px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+html[data-theme='christmas'] .decks-page .btn-primary:hover {
+  background: var(--xmas-pine-hover);
+}
+
+html[data-theme='christmas'] .decks-page .btn-secondary {
+  background: var(--xmas-surface);
+  color: var(--xmas-ink);
+  border: 2px solid var(--xmas-ink);
+  border-bottom-width: 4px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+html[data-theme='christmas'] .decks-page .btn-secondary:hover {
+  background: var(--xmas-surface-low);
+}
+
+html[data-theme='christmas'] .decks-page .deck-submit-btn {
+  background: var(--xmas-gold-soft);
+  border: 2px solid var(--xmas-ink);
+  border-bottom-width: 3px;
+  color: var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .decks-page .deck-submitted-btn {
+  background: #d8f2e7;
+  border: 2px solid var(--xmas-ink);
+  color: var(--xmas-pine);
+}
+
+html[data-theme='christmas'] .decks-page .deck-danger-btn {
+  background: var(--xmas-cranberry-soft);
+  border: 2px solid var(--xmas-cranberry);
+  color: var(--xmas-cranberry);
 }
 
 html[data-theme='christmas'] .decks-page .input-field,
 html[data-theme='christmas'] .decks-page .deck-question-box {
-  background: #102a20;
+  background: var(--xmas-surface-low);
+  color: var(--xmas-ink);
+  border: 2px solid var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .decks-page .input-field::placeholder {
+  color: var(--xmas-outline);
+}
+
+/* UnifiedEmailAuth modal in Christmas theme */
+html[data-theme='christmas'] .unified-auth-modal {
+  background: var(--xmas-surface);
+  color: var(--xmas-ink);
+  border-color: var(--xmas-ink);
+  border-top: 5px solid var(--xmas-cranberry);
+}
+
+html[data-theme='christmas'] .unified-auth-modal-icon {
+  background: var(--xmas-gold);
+  border-color: var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .unified-auth-submit {
+  background: var(--xmas-pine);
+  border-color: var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .unified-auth-submit:hover:not(:disabled) {
+  background: var(--xmas-pine-hover);
+}
+
+html[data-theme='christmas'] .unified-auth-secondary,
+html[data-theme='christmas'] .unified-auth-close {
+  background: var(--xmas-surface-low);
+  border-color: var(--xmas-ink);
+  color: var(--xmas-ink);
+}
+
+html[data-theme='christmas'] .unified-auth-input:focus {
+  border-color: var(--xmas-pine);
+  box-shadow: 0 0 0 3px rgba(18, 78, 59, 0.18);
+}
+
+html[data-theme='christmas'] .unified-auth-error {
+  background: #ffdad8;
+  border-color: #9e1928;
+  color: #5c0812;
 }
