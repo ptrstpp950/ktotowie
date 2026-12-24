@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { BlobServiceClient, type ContainerClient } from '@azure/storage-blob';
 
 export interface StorageProvider {
   getJson<T>(key: string): Promise<T | null>;
@@ -11,6 +12,133 @@ export interface StorageProvider {
 
 function isErrnoException(err: unknown): err is NodeJS.ErrnoException {
   return typeof err === 'object' && err !== null && 'code' in err;
+}
+
+function isBlobNotFoundError(err: unknown): boolean {
+  if (typeof err !== 'object' || err === null) return false;
+  const candidate = err as { statusCode?: unknown; code?: unknown };
+  return candidate.statusCode === 404 || candidate.code === 'BlobNotFound';
+}
+
+function normalizeRelativeKey(key: string, allowEmpty = false): string {
+  if (key.includes('\0')) {
+    throw new Error(`Invalid storage key: "${key}"`);
+  }
+
+  const trimmed = key.trim();
+  if (!trimmed) {
+    if (allowEmpty) return '';
+    throw new Error('Storage key must not be empty');
+  }
+
+  if (trimmed.startsWith('/') || trimmed.startsWith('\\') || path.isAbsolute(trimmed)) {
+    throw new Error(`Storage key must be relative: "${key}"`);
+  }
+
+  const segments = trimmed.split(/[/\\]+/).filter(Boolean);
+  if (segments.some((seg) => seg === '..')) {
+    throw new Error(`Path traversal is not allowed in storage key: "${key}"`);
+  }
+
+  const normalized = segments.join('/');
+  if (!normalized && !allowEmpty) {
+    throw new Error('Storage key must not be empty');
+  }
+
+  return normalized;
+}
+
+export class AzureBlobStorage implements StorageProvider {
+  private readonly containerClient: ContainerClient;
+
+  constructor(containerClient: ContainerClient) {
+    this.containerClient = containerClient;
+  }
+
+  static fromConnectionString(
+    connectionString: string,
+    containerName = 'ktotowie-data'
+  ): AzureBlobStorage {
+    const serviceClient = BlobServiceClient.fromConnectionString(connectionString);
+    return new AzureBlobStorage(serviceClient.getContainerClient(containerName));
+  }
+
+  async ensureContainer(): Promise<void> {
+    await this.containerClient.createIfNotExists();
+  }
+
+  async getJson<T>(key: string): Promise<T | null> {
+    const blobName = normalizeRelativeKey(key);
+    const blobClient = this.containerClient.getBlockBlobClient(blobName);
+    try {
+      const buffer = await blobClient.downloadToBuffer();
+      return JSON.parse(buffer.toString('utf8')) as T;
+    } catch (err) {
+      if (isBlobNotFoundError(err)) {
+        return null;
+      }
+      throw err;
+    }
+  }
+
+  async putJson<T>(key: string, value: T): Promise<void> {
+    const blobName = normalizeRelativeKey(key);
+    const blobClient = this.containerClient.getBlockBlobClient(blobName);
+    const payload = JSON.stringify(value, null, 2);
+    await blobClient.upload(payload, Buffer.byteLength(payload, 'utf8'), {
+      blobHTTPHeaders: {
+        blobContentType: 'application/json; charset=utf-8'
+      }
+    });
+  }
+
+  async delete(key: string): Promise<void> {
+    const blobName = normalizeRelativeKey(key);
+    const blobClient = this.containerClient.getBlockBlobClient(blobName);
+    await blobClient.deleteIfExists();
+  }
+
+  async listKeys(prefix: string): Promise<string[]> {
+    const normalized = normalizeRelativeKey(prefix, true);
+    const blobPrefix = normalized ? `${normalized}/` : undefined;
+    const keys: string[] = [];
+
+    for await (const blob of this.containerClient.listBlobsFlat({ prefix: blobPrefix })) {
+      keys.push(blob.name);
+    }
+
+    keys.sort();
+    return keys;
+  }
+}
+
+export interface CreateStorageOptions {
+  connectionString?: string;
+  containerName?: string;
+  localBaseDir?: string;
+}
+
+export function createStorageProvider(options: CreateStorageOptions = {}): {
+  storage: StorageProvider;
+  kind: 'azure-blob' | 'local-file';
+  description: string;
+} {
+  const connectionString = options.connectionString?.trim();
+  if (connectionString) {
+    const containerName = options.containerName?.trim() || 'ktotowie-data';
+    return {
+      storage: AzureBlobStorage.fromConnectionString(connectionString, containerName),
+      kind: 'azure-blob',
+      description: `Azure Blob Storage (container: ${containerName})`
+    };
+  }
+
+  const localBaseDir = options.localBaseDir ?? path.resolve(process.cwd(), 'data');
+  return {
+    storage: new LocalFileStorage(localBaseDir),
+    kind: 'local-file',
+    description: `LocalFileStorage (${localBaseDir})`
+  };
 }
 
 export class LocalFileStorage implements StorageProvider {

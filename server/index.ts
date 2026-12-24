@@ -7,11 +7,12 @@ import fs from 'node:fs';
 import { clerkMiddleware, getAuth, verifyToken } from '@clerk/express';
 import { Server } from 'socket.io';
 import { DeckStore, DeckValidationError } from './deckStore.js';
+import { createMcpRouter } from './mcpServer.js';
 import { GameEngine } from './gameEngine.js';
 import { QuestionStore } from './questionStore.js';
 import { SessionStore } from './sessionStore.js';
 import { GameStatsStore } from './gameStatsStore.js';
-import { LocalFileStorage } from './storage.js';
+import { AzureBlobStorage, createStorageProvider } from './storage.js';
 import { resolveTheme } from '../shared/theme.js';
 import type {
   CreateRoomAck,
@@ -82,7 +83,11 @@ const io = new Server(httpServer, {
 });
 
 const questionStore = QuestionStore.loadDefault();
-const storage = new LocalFileStorage(path.resolve(process.cwd(), 'data'));
+const { storage, description: storageDescription } = createStorageProvider({
+  connectionString: process.env.AZURE_STORAGE_CONNECTION_STRING,
+  containerName: process.env.AZURE_STORAGE_CONTAINER,
+  localBaseDir: path.resolve(process.cwd(), 'data')
+});
 const sessionStore = new SessionStore(storage);
 const deckStore = new DeckStore(storage);
 const gameStats = new GameStatsStore(storage);
@@ -130,6 +135,13 @@ app.get('/api/health', (_req, res) => {
 app.get('/api/config', (_req, res) => {
   res.set('Cache-Control', 'no-store').json({ theme: APP_THEME });
 });
+
+app.use(
+  createMcpRouter({
+    deckStore,
+    clerkPublishableKey
+  })
+);
 
 app.get('/api/decks', async (req, res) => {
   try {
@@ -474,7 +486,11 @@ io.on('connection', (socket) => {
 });
 
 async function bootstrap(): Promise<void> {
+  console.log(`[storage] Backend: ${storageDescription}`);
   try {
+    if (storage instanceof AzureBlobStorage) {
+      await storage.ensureContainer();
+    }
     const recentSnapshots = await sessionStore.loadRecent();
     const resolvedDecks = new Map<string, CustomDeck>();
     for (const snap of recentSnapshots) {

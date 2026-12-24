@@ -197,6 +197,36 @@ Kategorie własnych quizów są łączone w jedną grupę bez ich nazw.
 - Powtórzone zdarzenia tej samej gry i rundy nie zwiększają liczników. Statystyki
   dotyczą jednej instancji serwera; błędy zapisu są logowane, a gra kontynuuje.
 
+## ADR-013: Zdalny serwer MCP (`/mcp`) z OAuth 2.1 przez Clerka
+- **Data**: 2026-12-24
+- **Status**: Zaakceptowane
+
+### Decyzja
+Wystawiamy bezstanowy serwer MCP (Streamable HTTP, `@modelcontextprotocol/sdk`) pod adresem `/mcp` oraz metadane RFC 9728 pod `/.well-known/oauth-protected-resource` (i `/.well-known/oauth-protected-resource/mcp`), wskazujące na instancję Clerka (`clerk.ktotowie.pl`) z włączoną dynamiczną rejestracją klientów OAuth 2.1 (PKCE + JWT access tokens).
+Autoryzacja używa `@clerk/express` (`getAuth(req, { acceptsToken: ['oauth_token', 'session_token'] })`), a wszystkie narzędzia MCP (`list_my_decks`, `get_deck`, `create_deck`, `add_questions`, `delete_question`, `delete_deck`, `submit_deck_for_review`) są ściśle izolowane do `ownerId === userId`.
+
+### Konsekwencje
+- Zalogowani użytkownicy mogą podłączyć `https://ktotowie.pl/mcp` w Claude, ChatGPT, Cursorze czy Copilocie bez ręcznego kopiowania kluczy API (zero dodatkowych kosztów w darmowym planie Clerka).
+- Bezstanowy transport (`sessionIdGenerator: undefined`) jest odporny na restarty procesu i działa stabilnie za tunelem Cloudflare.
+
+## ADR-014: Migracja warstwy `StorageProvider` na Azure Blob Storage z wersjonowaniem
+- **Data**: 2026-12-24
+- **Status**: Zaakceptowane
+
+### Kontekst
+Dane aplikacji (prywatne bazy pytań `decks/`, zgłoszenia `deck-submissions/`, sesje pokoi `sessions/` i statystyki `statistics/`) były dotychczas zapisywane lokalnie w katalogu `data/` (`LocalFileStorage`), bez automatycznej historii zmian i zewnętrznej kopii zapasowej.
+
+### Decyzja
+1. Utworzono w Azure (subskrypcja `Big One`, region `polandcentral`) grupę zasobów `ktotowie` oraz konto `ktotowiestorage` (`Standard_LRS`, `StorageV2`, TLS 1.2+, brak dostępu publicznego) z włączonym wersjonowaniem blobów (`isVersioningEnabled: true`) i prywatnym kontenerem `ktotowie-data`.
+2. Dodano implementację `AzureBlobStorage` (`@azure/storage-blob`) oraz fabrykę `createStorageProvider` w `server/storage.ts`.
+3. Gdy ustawiona jest zmienna `AZURE_STORAGE_CONNECTION_STRING` (opcjonalnie `AZURE_STORAGE_CONTAINER`, domyślnie `ktotowie-data`), serwer używa `AzureBlobStorage`; bez niej zachowuje fallback na `LocalFileStorage` dla lokalnego developmentu i testów.
+4. Przeniesiono istniejące pliki `data/decks/*` i `data/sessions/*` do kontenera `ktotowie-data`.
+
+### Konsekwencje
+- Każda nadpisana wersja bazy pytań użytkownika lub pliku danych automatycznie zachowuje poprzednią wersję w Azure Blob Storage.
+- `DeckStore`, `SessionStore` i `GameStatsStore` pozostały niezmienione dzięki wspólnemu interfejsowi `StorageProvider`.
+
+
 
 
 
