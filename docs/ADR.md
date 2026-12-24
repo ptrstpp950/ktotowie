@@ -226,6 +226,23 @@ Dane aplikacji (prywatne bazy pytań `decks/`, zgłoszenia `deck-submissions/`, 
 - Każda nadpisana wersja bazy pytań użytkownika lub pliku danych automatycznie zachowuje poprzednią wersję w Azure Blob Storage.
 - `DeckStore`, `SessionStore` i `GameStatsStore` pozostały niezmienione dzięki wspólnemu interfejsowi `StorageProvider`.
 
+## ADR-015: Telemetria Azure Application Insights (serwer + klient)
+- **Data**: 2026-12-24
+- **Status**: Zaakceptowane
+
+### Kontekst
+Aplikacja miała dotychczas jedynie logi na `stdout`/`stderr` procesu Node oraz agregowane statystyki gier w `statistics/games.json` (`GameStatsStore`), bez scentralizowanego monitoringu żądań HTTP, błędów po stronie przeglądarki ani metryk użycia.
+
+### Decyzja
+1. W grupie zasobów `ktotowie` (`polandcentral`) utworzono Log Analytics Workspace `ktotowie-logs` (retencja 30 dni) oraz Application Insights `ktotowie-insights`.
+2. **Serwer (`server/telemetry.ts`)**: dodano SDK `applicationinsights` inicjalizowane na starcie z `APPLICATIONINSIGHTS_CONNECTION_STRING` (`cloudRole: ktotowie-server`), zbierające żądania HTTP, zależności, wyjątki, logi konsoli oraz zdarzenia biznesowe (`game_started`, `game_completed`).
+3. **Klient (`client/src/telemetry.ts`)**: dodano `@microsoft/applicationinsights-web` (`ai.cloud.role: ktotowie-client`), inicjalizowane z `VITE_APPINSIGHTS_CONNECTION_STRING` lub dynamicznie z `/api/config`, z automatycznym śledzeniem widoków SPA, zapytań `fetch` i nieobsłużonych błędów JS/Promise.
+
+### Konsekwencje
+- Pełna obserwowalność błędów i ruchu zarówno z backendu, jak i z przeglądarek TV/telefonów w jednym miejscu (Azure Portal → `ktotowie-insights`).
+- Brak `APPLICATIONINSIGHTS_CONNECTION_STRING` bezpiecznie wyłącza telemetrię w testach i lokalnym developmentcie.
+
+
 
 
 

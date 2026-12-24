@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { HomePage } from './pages/HomePage';
 import { TvPage } from './pages/TvPage';
 import { PlayerPage } from './pages/PlayerPage';
 import { DecksPage } from './pages/DecksPage';
 import { resolveTheme } from '../../shared/theme';
+import { initClientTelemetry, trackClientPageView } from './telemetry';
 
 function getRoute(): string {
   return window.location.pathname;
@@ -11,6 +12,7 @@ function getRoute(): string {
 
 export function App() {
   const [route, setRoute] = useState<string>(getRoute);
+  const isFirstRouteRender = useRef(true);
 
   useEffect(() => {
     const onPopState = () => setRoute(getRoute());
@@ -19,14 +21,25 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    if (isFirstRouteRender.current) {
+      isFirstRouteRender.current = false;
+      return;
+    }
+    trackClientPageView(route);
+  }, [route]);
+
+  useEffect(() => {
     const controller = new AbortController();
     fetch('/api/config', { signal: controller.signal, cache: 'no-store' })
       .then((response) => {
         if (!response.ok) throw new Error('Configuration unavailable');
         return response.json();
       })
-      .then((config: { theme?: unknown }) => {
+      .then((config: { theme?: unknown; appInsightsConnectionString?: string }) => {
         document.documentElement.dataset.theme = resolveTheme(config.theme);
+        if (config.appInsightsConnectionString) {
+          initClientTelemetry(config.appInsightsConnectionString);
+        }
       })
       .catch(() => {});
     return () => controller.abort();

@@ -1,4 +1,10 @@
 import 'dotenv/config';
+import {
+  initServerTelemetry,
+  isServerTelemetryEnabled,
+  trackServerEvent
+} from './telemetry.js';
+initServerTelemetry();
 import express from 'express';
 import http from 'node:http';
 import os from 'node:os';
@@ -103,6 +109,7 @@ const engine = new GameEngine(questionStore, {
   },
   buildJoinUrl: (roomCode) => `http://${lanIp}:${PUBLIC_PORT}/join?room=${roomCode}`,
   onGameStarted: (id, timestamp, playerCount) => {
+    trackServerEvent('game_started', { gameId: id, playerCount });
     void gameStats.recordStart(id, timestamp, playerCount).catch(logStatsFailure);
   },
   onCategoryPlayed: (id, round, categoryId) => {
@@ -110,6 +117,7 @@ const engine = new GameEngine(questionStore, {
     void gameStats.recordCategory(id, round, category).catch(logStatsFailure);
   },
   onGameCompleted: (id, timestamp) => {
+    trackServerEvent('game_completed', { gameId: id });
     void gameStats.recordCompletion(id, timestamp).catch(logStatsFailure);
   },
   onRoomPersist: (snapshot) => {
@@ -133,7 +141,12 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.get('/api/config', (_req, res) => {
-  res.set('Cache-Control', 'no-store').json({ theme: APP_THEME });
+  const appInsightsConnectionString =
+    process.env.APPLICATIONINSIGHTS_CONNECTION_STRING?.trim() || null;
+  res.set('Cache-Control', 'no-store').json({
+    theme: APP_THEME,
+    ...(appInsightsConnectionString ? { appInsightsConnectionString } : {})
+  });
 });
 
 app.use(
@@ -487,6 +500,9 @@ io.on('connection', (socket) => {
 
 async function bootstrap(): Promise<void> {
   console.log(`[storage] Backend: ${storageDescription}`);
+  console.log(
+    `[telemetry] Application Insights: ${isServerTelemetryEnabled() ? 'enabled' : 'disabled'}`
+  );
   try {
     if (storage instanceof AzureBlobStorage) {
       await storage.ensureContainer();
