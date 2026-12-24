@@ -9,11 +9,32 @@ import type {
   RoomDeckRef,
   RoomStatePublic
 } from '../shared/types.js';
-import { AVATARS } from '../shared/types.js';
+import { AVATARS, MAX_PLAYERS, MAX_ROUNDS } from '../shared/types.js';
 import { QuestionStore } from './questionStore.js';
 
 const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const POWERUP_TYPES: PowerUpType[] = ['freeze', 'slime', 'bomb'];
+
+export function buildPowerUpRounds(totalRounds: number): Set<number> {
+  const rounds = new Set<number>();
+  if (totalRounds <= 0) return rounds;
+  rounds.add(totalRounds);
+  if (totalRounds <= 3) return rounds;
+
+  let current = 0;
+  while (true) {
+    const progress = current / totalRounds;
+    const step = progress < 0.45 ? 3 : progress < 0.8 ? 2 : 1;
+    current += step;
+    if (current >= totalRounds) break;
+    rounds.add(current);
+  }
+  return rounds;
+}
+
+export function isPowerUpRound(round: number, totalRounds: number): boolean {
+  return buildPowerUpRounds(totalRounds).has(round);
+}
 
 export const PHASE_DURATIONS_MS = {
   VOTING: 12_000,
@@ -22,6 +43,9 @@ export const PHASE_DURATIONS_MS = {
   REVEAL: 5_000,
   LEADERBOARD: 5_000
 } as const;
+
+export const STREAK_BONUS_STEP = 100;
+export const MAX_STREAK_BONUS = 300;
 
 interface PlayerInternal {
   id: string;
@@ -35,6 +59,7 @@ interface PlayerInternal {
   votedCategoryId: string | null;
   assignedPowerUp: PowerUpType | null;
   powerUpTargetId: string | null;
+  powerUpSkipped: boolean;
   incomingPowerUps: { type: PowerUpType; fromPlayerId: string; fromName: string }[];
   answerIndex: number | null;
   answerTimeMs: number | null;
@@ -78,6 +103,7 @@ export interface PlayerSnapshot {
   votedCategoryId: string | null;
   assignedPowerUp: PowerUpType | null;
   powerUpTargetId: string | null;
+  powerUpSkipped?: boolean;
   incomingPowerUps: { type: PowerUpType; fromPlayerId: string; fromName: string }[];
   answerIndex: number | null;
   answerTimeMs: number | null;
@@ -250,6 +276,7 @@ export class GameEngine {
           votedCategoryId: p.votedCategoryId,
           assignedPowerUp: p.assignedPowerUp,
           powerUpTargetId: p.powerUpTargetId,
+          powerUpSkipped: p.powerUpSkipped ?? false,
           incomingPowerUps: p.incomingPowerUps.map((item) => ({ ...item })),
           answerIndex: p.answerIndex,
           answerTimeMs: p.answerTimeMs,
@@ -341,12 +368,12 @@ export class GameEngine {
       return { ok: true, state, playerId };
     }
 
-    if (room.phase !== 'LOBBY') {
+    if (room.phase !== 'LOBBY' && room.phase !== 'PODIUM') {
       return { ok: false, error: 'Gra już trwa. Poczekaj na następną rozgrywkę.' };
     }
 
-    if (room.players.size >= 8) {
-      return { ok: false, error: 'Pokój jest pełny (maks. 8 graczy).' };
+    if (room.players.size >= MAX_PLAYERS) {
+      return { ok: false, error: `Pokój jest pełny (maks. ${MAX_PLAYERS} graczy).` };
     }
 
     const isHost = room.players.size === 0;
@@ -362,6 +389,7 @@ export class GameEngine {
       votedCategoryId: null,
       assignedPowerUp: null,
       powerUpTargetId: null,
+      powerUpSkipped: false,
       incomingPowerUps: [],
       answerIndex: null,
       answerTimeMs: null,
@@ -403,7 +431,7 @@ export class GameEngine {
   setTotalRounds(roomCode: string, totalRounds: number): RoomStatePublic | null {
     const room = this.rooms.get(roomCode.toUpperCase());
     if (!room || (room.phase !== 'LOBBY' && room.phase !== 'PODIUM')) return null;
-    room.totalRounds = Math.max(1, Math.min(10, Math.floor(totalRounds)));
+    room.totalRounds = Math.max(1, Math.min(MAX_ROUNDS, Math.floor(totalRounds)));
     const state = this.getPublicState(room);
     this.callbacks.onStateChange(room.code, state);
     this.persistRoom(room);
@@ -639,6 +667,7 @@ export class GameEngine {
       p.votedCategoryId = null;
       p.assignedPowerUp = null;
       p.powerUpTargetId = null;
+      p.powerUpSkipped = false;
       p.incomingPowerUps = [];
       p.answerIndex = null;
       p.answerTimeMs = null;
@@ -665,19 +694,29 @@ export class GameEngine {
     return true;
   }
 
-  submitPowerUpTarget(roomCode: string, playerId: string, targetPlayerId: string): boolean {
+  submitPowerUpTarget(roomCode: string, playerId: string, targetPlayerId: string | null): boolean {
     const room = this.rooms.get(roomCode.toUpperCase());
     if (!room || room.phase !== 'POWERUP_SELECT') return false;
     const player = room.players.get(playerId);
-    const target = room.players.get(targetPlayerId);
-    if (!player || !target || player.id === target.id || !player.assignedPowerUp) {
+    if (!player || !player.assignedPowerUp) {
       return false;
     }
 
-    player.powerUpTargetId = target.id;
+    if (targetPlayerId === null) {
+      player.powerUpTargetId = null;
+      player.powerUpSkipped = true;
+    } else {
+      const target = room.players.get(targetPlayerId);
+      if (!target || player.id === target.id) {
+        return false;
+      }
+      player.powerUpTargetId = target.id;
+      player.powerUpSkipped = false;
+    }
+
     this.callbacks.onStateChange(room.code, this.getPublicState(room));
 
-    if (this.allConnectedPlayersSatisfy(room, (p) => p.powerUpTargetId !== null)) {
+    if (this.allConnectedPlayersSatisfy(room, (p) => p.powerUpTargetId !== null || p.powerUpSkipped)) {
       this.finishPowerUpSelection(room);
     }
     return true;
@@ -710,6 +749,7 @@ export class GameEngine {
       p.votedCategoryId = null;
       p.assignedPowerUp = null;
       p.powerUpTargetId = null;
+      p.powerUpSkipped = false;
       p.incomingPowerUps = [];
       p.answerIndex = null;
       p.answerTimeMs = null;
@@ -730,23 +770,29 @@ export class GameEngine {
       room.selectedCategoryId = onlyCat.id;
       room.selectedCategoryName = onlyCat.name;
       room.lastCategoryId = onlyCat.id;
-      if (room.players.size >= 2) {
-        for (const p of room.players.values()) {
-          p.assignedPowerUp = POWERUP_TYPES[Math.floor(Math.random() * POWERUP_TYPES.length)];
-          p.powerUpTargetId = null;
-        }
-        this.enterPhase(room, 'POWERUP_SELECT', PHASE_DURATIONS_MS.POWERUP_SELECT, () => {
-          this.finishPowerUpSelection(room);
-        });
-      } else {
-        this.startQuestion(room);
-      }
+      this.maybeStartPowerUpPhase(room);
       return;
     }
 
     this.enterPhase(room, 'VOTING', PHASE_DURATIONS_MS.VOTING, () => {
       this.finishVoting(room);
     });
+  }
+
+  private maybeStartPowerUpPhase(room: RoomInternal): void {
+    // Power-ups require at least 2 players and only appear on scheduled rounds (always including the final round)
+    if (room.players.size >= 2 && isPowerUpRound(room.round, room.totalRounds)) {
+      for (const p of room.players.values()) {
+        p.assignedPowerUp = POWERUP_TYPES[Math.floor(Math.random() * POWERUP_TYPES.length)];
+        p.powerUpTargetId = null;
+        p.powerUpSkipped = false;
+      }
+      this.enterPhase(room, 'POWERUP_SELECT', PHASE_DURATIONS_MS.POWERUP_SELECT, () => {
+        this.finishPowerUpSelection(room);
+      });
+    } else {
+      this.startQuestion(room);
+    }
   }
 
   private finishVoting(room: RoomInternal): void {
@@ -778,18 +824,7 @@ export class GameEngine {
     room.selectedCategoryName = winnerCat.name;
     room.lastCategoryId = winnerCat.id;
 
-    // Power-ups require at least 2 players to target an opponent
-    if (room.players.size >= 2) {
-      for (const p of room.players.values()) {
-        p.assignedPowerUp = POWERUP_TYPES[Math.floor(Math.random() * POWERUP_TYPES.length)];
-        p.powerUpTargetId = null;
-      }
-      this.enterPhase(room, 'POWERUP_SELECT', PHASE_DURATIONS_MS.POWERUP_SELECT, () => {
-        this.finishPowerUpSelection(room);
-      });
-    } else {
-      this.startQuestion(room);
-    }
+    this.maybeStartPowerUpPhase(room);
   }
 
   private finishPowerUpSelection(room: RoomInternal): void {
@@ -801,7 +836,7 @@ export class GameEngine {
     }
 
     for (const attacker of room.players.values()) {
-      if (attacker.assignedPowerUp && attacker.powerUpTargetId) {
+      if (attacker.assignedPowerUp && attacker.powerUpTargetId && !attacker.powerUpSkipped) {
         const victim = room.players.get(attacker.powerUpTargetId);
         if (victim && victim.id !== attacker.id) {
           victim.incomingPowerUps.push({
@@ -852,7 +887,7 @@ export class GameEngine {
         const elapsed = Math.min(duration, p.answerTimeMs ?? duration);
         const speedRatio = Math.max(0, 1 - elapsed / duration);
         const speedBonus = Math.round(speedRatio * 500);
-        const streakBonus = p.streak * 100;
+        const streakBonus = Math.min(p.streak * STREAK_BONUS_STEP, MAX_STREAK_BONUS);
         const points = 500 + speedBonus + streakBonus;
         p.score += points;
         p.streak += 1;
@@ -971,6 +1006,7 @@ export class GameEngine {
       votedCategoryId: p.votedCategoryId,
       assignedPowerUp: p.assignedPowerUp,
       powerUpTargetId: p.powerUpTargetId,
+      powerUpSkipped: p.powerUpSkipped,
       incomingPowerUps: p.incomingPowerUps.map((item) => ({ ...item })),
       answerIndex: p.answerIndex,
       answerTimeMs: p.answerTimeMs,
@@ -1046,7 +1082,7 @@ export class GameEngine {
       connected: p.connected,
       isHost: p.isHost,
       hasVoted: p.votedCategoryId !== null,
-      hasPickedPowerUp: p.powerUpTargetId !== null,
+      hasPickedPowerUp: p.powerUpTargetId !== null || p.powerUpSkipped,
       hasAnswered: p.answerIndex !== null,
       assignedPowerUp: p.assignedPowerUp,
       incomingPowerUps: p.incomingPowerUps,

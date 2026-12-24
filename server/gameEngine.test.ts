@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { GameEngine } from './gameEngine.js';
+import { GameEngine, buildPowerUpRounds, isPowerUpRound } from './gameEngine.js';
 import { QuestionStore } from './questionStore.js';
-import type { RoomStatePublic } from '../shared/types.js';
+import { MAX_PLAYERS, MAX_ROUNDS, type RoomStatePublic } from '../shared/types.js';
 
 function createTestStore(): QuestionStore {
   return new QuestionStore([
@@ -222,6 +222,164 @@ describe('GameEngine', () => {
     expect(latestState!.phase).toBe('QUESTION');
     expect(latestState!.selectedCategory).toBe('Historia');
 
+    vi.useRealTimers();
+  });
+
+  it('schedules power-ups sparsely at the start, more frequently near the end, and always in the final round', () => {
+    for (let total = 1; total <= MAX_ROUNDS; total++) {
+      expect(isPowerUpRound(total, total)).toBe(true);
+    }
+    expect([...buildPowerUpRounds(3)].sort((a, b) => a - b)).toEqual([3]);
+    expect([...buildPowerUpRounds(5)].sort((a, b) => a - b)).toEqual([3, 5]);
+    expect([...buildPowerUpRounds(10)].sort((a, b) => a - b)).toEqual([3, 6, 8, 9, 10]);
+
+    vi.useFakeTimers();
+    let latestState: RoomStatePublic | null = null;
+    const engine = new GameEngine(createTestStore(), {
+      onStateChange: (_code, state) => {
+        latestState = state;
+      },
+      buildJoinUrl: (code) => `http://localhost/join?room=${code}`
+    });
+    const { code } = engine.createRoom('tv-1');
+    engine.joinRoom(code, 's1', 'p1', 'Ania', 'wizard');
+    engine.joinRoom(code, 's2', 'p2', 'Tomek', 'ninja');
+    engine.setEnabledCategories(code, ['cat-a']);
+    engine.setTotalRounds(code, 3);
+
+    engine.startGame(code);
+    expect(latestState!.round).toBe(1);
+    expect(latestState!.phase).toBe('QUESTION');
+
+    engine.submitAnswer(code, 'p1', 1);
+    engine.submitAnswer(code, 'p2', 1);
+    vi.advanceTimersByTime(10_500);
+    expect(latestState!.round).toBe(2);
+    expect(latestState!.phase).toBe('QUESTION');
+
+    engine.submitAnswer(code, 'p1', 1);
+    engine.submitAnswer(code, 'p2', 1);
+    vi.advanceTimersByTime(10_500);
+    expect(latestState!.round).toBe(3);
+    expect(latestState!.phase).toBe('POWERUP_SELECT');
+
+    vi.useRealTimers();
+  });
+
+  it('allows skipping power-up without targeting any opponent', () => {
+    vi.useFakeTimers();
+    let latestState: RoomStatePublic | null = null;
+    const engine = new GameEngine(createTestStore(), {
+      onStateChange: (_code, state) => {
+        latestState = state;
+      },
+      buildJoinUrl: (code) => `http://localhost/join?room=${code}`
+    });
+    const { code } = engine.createRoom('tv-1');
+    engine.joinRoom(code, 's1', 'p1', 'Ania', 'wizard');
+    engine.joinRoom(code, 's2', 'p2', 'Tomek', 'ninja');
+    engine.setEnabledCategories(code, ['cat-a']);
+    engine.setTotalRounds(code, 1);
+    engine.startGame(code);
+
+    expect(latestState!.phase).toBe('POWERUP_SELECT');
+    expect(engine.submitPowerUpTarget(code, 'p1', null)).toBe(true);
+    expect(latestState!.players.find((p) => p.id === 'p1')?.hasPickedPowerUp).toBe(true);
+    expect(engine.submitPowerUpTarget(code, 'p2', null)).toBe(true);
+
+    expect(latestState!.phase).toBe('QUESTION');
+    expect(latestState!.players.every((p) => p.incomingPowerUps.length === 0)).toBe(true);
+    vi.useRealTimers();
+  });
+
+  it('supports up to 20 rounds, up to 10 players, and joining on PODIUM / rematch lobby', () => {
+    vi.useFakeTimers();
+    let latestState: RoomStatePublic | null = null;
+    const engine = new GameEngine(createTestStore(), {
+      onStateChange: (_code, state) => {
+        latestState = state;
+      },
+      buildJoinUrl: (code) => `http://localhost/join?room=${code}`
+    });
+    const { code } = engine.createRoom('tv-1');
+
+    expect(engine.setTotalRounds(code, 20)?.totalRounds).toBe(20);
+    expect(engine.setTotalRounds(code, 99)?.totalRounds).toBe(MAX_ROUNDS);
+    engine.setTotalRounds(code, 1);
+    engine.setEnabledCategories(code, ['cat-a']);
+
+    for (let i = 1; i <= 9; i++) {
+      expect(engine.joinRoom(code, `s${i}`, `p${i}`, `Gracz ${i}`, 'wizard').ok).toBe(true);
+    }
+
+    engine.startGame(code);
+    // Reject newcomer while game is active
+    expect(engine.joinRoom(code, 's10', 'p10', 'Nowy', 'ninja').ok).toBe(false);
+
+    // Finish round 1 -> PODIUM
+    for (let i = 1; i <= 9; i++) {
+      engine.submitPowerUpTarget(code, `p${i}`, null);
+    }
+    for (let i = 1; i <= 9; i++) {
+      engine.submitAnswer(code, `p${i}`, 1);
+    }
+    vi.advanceTimersByTime(5_500);
+    expect(latestState!.phase).toBe('PODIUM');
+
+    // New player can join on PODIUM (10th player)
+    expect(engine.joinRoom(code, 's10', 'p10', 'Nowy', 'ninja').ok).toBe(true);
+    expect(latestState!.players).toHaveLength(MAX_PLAYERS);
+
+    // 11th player is rejected
+    expect(engine.joinRoom(code, 's11', 'p11', 'ZaDużo', 'robot').ok).toBe(false);
+
+    // Play again -> returns to LOBBY preserving all 10 players with reset scores
+    engine.restartToLobby(code);
+    expect(latestState!.phase).toBe('LOBBY');
+    expect(latestState!.players).toHaveLength(MAX_PLAYERS);
+    expect(latestState!.players.every((p) => p.score === 0)).toBe(true);
+
+    vi.useRealTimers();
+  });
+
+  it('caps streak bonus at 300 points while continuing to track full streak length', () => {
+    vi.useFakeTimers();
+    let latestState: RoomStatePublic | null = null;
+    const engine = new GameEngine(
+      createTestStore(),
+      {
+        onStateChange: (_code, state) => {
+          latestState = state;
+        },
+        buildJoinUrl: (code) => `http://localhost/join?room=${code}`
+      },
+      () => 1_000
+    );
+
+    const { code } = engine.createRoom('tv');
+    engine.joinRoom(code, 's1', 'p1', 'Gracz', 'wizard');
+    engine.setEnabledCategories(code, ['cat-a']);
+    engine.setTotalRounds(code, 5);
+    expect(engine.startGame(code).ok).toBe(true);
+
+    const deltas: number[] = [];
+    for (let round = 1; round <= 5; round++) {
+      expect(latestState!.phase).toBe('QUESTION');
+      engine.submitAnswer(code, 'p1', 1);
+      expect(latestState!.phase).toBe('REVEAL');
+      const player = latestState!.players[0];
+      deltas.push(player.lastRoundDelta);
+      expect(player.streak).toBe(round);
+
+      vi.advanceTimersByTime(5_500);
+      if (round < 5) {
+        expect(latestState!.phase).toBe('LEADERBOARD');
+        vi.advanceTimersByTime(5_500);
+      }
+    }
+
+    expect(deltas).toEqual([1000, 1100, 1200, 1300, 1300]);
+    expect(latestState!.phase).toBe('PODIUM');
     vi.useRealTimers();
   });
 
