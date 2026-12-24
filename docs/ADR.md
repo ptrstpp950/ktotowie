@@ -217,7 +217,7 @@ Autoryzacja używa `@clerk/express` (`getAuth(req, { acceptsToken: ['oauth_token
 Dane aplikacji (prywatne bazy pytań `decks/`, zgłoszenia `deck-submissions/`, sesje pokoi `sessions/` i statystyki `statistics/`) były dotychczas zapisywane lokalnie w katalogu `data/` (`LocalFileStorage`), bez automatycznej historii zmian i zewnętrznej kopii zapasowej.
 
 ### Decyzja
-1. Utworzono w Azure (subskrypcja `Big One`, region `polandcentral`) grupę zasobów `ktotowie` oraz konto `ktotowiestorage` (`Standard_LRS`, `StorageV2`, TLS 1.2+, brak dostępu publicznego) z włączonym wersjonowaniem blobów (`isVersioningEnabled: true`) i prywatnym kontenerem `ktotowie-data`.
+1. Utworzono w Azure (subskrypcja `Big One`, region `westeurope`) grupę zasobów `ktotowie` oraz konto `ktotowiestorage` (`Standard_LRS`, `StorageV2`, TLS 1.2+, brak dostępu publicznego) z włączonym wersjonowaniem blobów (`isVersioningEnabled: true`) i prywatnym kontenerem `ktotowie-data`.
 2. Dodano implementację `AzureBlobStorage` (`@azure/storage-blob`) oraz fabrykę `createStorageProvider` w `server/storage.ts`.
 3. Gdy ustawiona jest zmienna `AZURE_STORAGE_CONNECTION_STRING` (opcjonalnie `AZURE_STORAGE_CONTAINER`, domyślnie `ktotowie-data`), serwer używa `AzureBlobStorage`; bez niej zachowuje fallback na `LocalFileStorage` dla lokalnego developmentu i testów.
 4. Przeniesiono istniejące pliki `data/decks/*` i `data/sessions/*` do kontenera `ktotowie-data`.
@@ -234,7 +234,7 @@ Dane aplikacji (prywatne bazy pytań `decks/`, zgłoszenia `deck-submissions/`, 
 Aplikacja miała dotychczas jedynie logi na `stdout`/`stderr` procesu Node oraz agregowane statystyki gier w `statistics/games.json` (`GameStatsStore`), bez scentralizowanego monitoringu żądań HTTP, błędów po stronie przeglądarki ani metryk użycia.
 
 ### Decyzja
-1. W grupie zasobów `ktotowie` (`polandcentral`) utworzono Log Analytics Workspace `ktotowie-logs` (retencja 30 dni) oraz Application Insights `ktotowie-insights`.
+1. W grupie zasobów `ktotowie` (`westeurope`) utworzono Log Analytics Workspace `ktotowie-logs` (retencja 30 dni) oraz Application Insights `ktotowie-insights`.
 2. **Serwer (`server/telemetry.ts`)**: dodano SDK `applicationinsights` inicjalizowane na starcie z `APPLICATIONINSIGHTS_CONNECTION_STRING` (`cloudRole: ktotowie-server`), zbierające żądania HTTP, zależności, wyjątki, logi konsoli oraz zdarzenia biznesowe (`game_started`, `game_completed`).
 3. **Klient (`client/src/telemetry.ts`)**: dodano `@microsoft/applicationinsights-web` (`ai.cloud.role: ktotowie-client`), inicjalizowane z `VITE_APPINSIGHTS_CONNECTION_STRING` lub dynamicznie z `/api/config`, z automatycznym śledzeniem widoków SPA, zapytań `fetch` i nieobsłużonych błędów JS/Promise.
 
