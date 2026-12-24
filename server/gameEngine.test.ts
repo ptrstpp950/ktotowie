@@ -225,14 +225,14 @@ describe('GameEngine', () => {
     vi.useRealTimers();
   });
 
-  it('loads the production Polish question bank with 10 categories and 200 valid questions', () => {
+  it('loads the production Polish question bank with 10 categories and 1000 valid questions', () => {
     const store = QuestionStore.loadDefault();
     const categories = store.getCategories();
     expect(categories).toHaveLength(10);
     const total = categories.reduce((acc, c) => acc + c.questions.length, 0);
-    expect(total).toBe(200);
+    expect(total).toBe(1000);
     for (const c of categories) {
-      expect(c.questions).toHaveLength(20);
+      expect(c.questions).toHaveLength(100);
       for (const q of c.questions) {
         expect(q.options).toHaveLength(4);
         expect(q.correctIndex).toBeGreaterThanOrEqual(0);
