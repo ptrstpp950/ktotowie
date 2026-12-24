@@ -31,6 +31,16 @@ npm start
 
 Serwer wystawi wtedy całość na porcie `3001` (`http://<TWOJE_IP_LAN>:3001/tv`).
 
+## Uruchomienie w Dockerze (produkcja z autorestartem)
+
+```bash
+docker compose up -d --build
+```
+
+- Kontener `ktotowie` używa Node 24 (`node:24-slim`), mapuje `3001:3001`, ma `restart: unless-stopped`, limit pamięci `512m` oraz wbudowany `healthcheck`.
+- Zmienne runtime są wczytywane z pliku `.env`, a zmienne `VITE_*` (`VITE_CLERK_PUBLISHABLE_KEY`, `VITE_APPINSIGHTS_CONNECTION_STRING`) są przekazywane jako `build.args` w czasie budowania obrazu.
+- Podgląd logów: `docker compose logs -f ktotowie`.
+
 ## Motyw
 
 Motyw jest wspólny dla wszystkich urządzeń i ustawiany na serwerze zmienną `APP_THEME`.

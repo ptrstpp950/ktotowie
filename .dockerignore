@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-server
+.git
+.env
+data/decks
+data/deck-submissions
+data/sessions
+data/statistics
+wget-log
+*.log

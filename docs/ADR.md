@@ -242,6 +242,41 @@ Aplikacja miała dotychczas jedynie logi na `stdout`/`stderr` procesu Node oraz 
 - Pełna obserwowalność błędów i ruchu zarówno z backendu, jak i z przeglądarek TV/telefonów w jednym miejscu (Azure Portal → `ktotowie-insights`).
 - Brak `APPLICATIONINSIGHTS_CONNECTION_STRING` bezpiecznie wyłącza telemetrię w testach i lokalnym developmentcie.
 
+## ADR-016: Harmonogram przeszkadzajek, opcja pominięcia, slider rund (do 20), limit 10 graczy i rewanż przez lobby
+- **Data**: 2026-12-24
+- **Status**: Zaakceptowane
+
+### Kontekst
+Przeszkadzajki uruchamiane w każdej rundzie spowalniały tempo rozgrywki i wymuszały atak na innego gracza. Brakowało też wyboru dłuższych gier (powyżej 8–10 rund), gry w większym gronie (do 10 osób) oraz możliwości dołączenia nowych graczy przy ponownej grze.
+
+### Decyzja
+1. **Harmonogram przeszkadzajek (`buildPowerUpRounds` / `isPowerUpRound` w `server/gameEngine.ts`)**: Faza `POWERUP_SELECT` uruchamia się rzadziej na początku (co 3 rundy), coraz częściej bliżej końca (co 2, potem co 1 rundę) i zawsze w rundzie finałowej (przy co najmniej 2 graczach).
+2. **Opcja „Nie rzucaj przeszkadzajki”**: `submitPowerUpTarget` przyjmuje `targetPlayerId: null` (zapisywane w `powerUpSkipped`), pozwalając pominąć atak i przyspieszyć przejście do pytania.
+3. **Slider rund i limit graczy (`shared/types.ts`)**: Wspólne stałe `MAX_ROUNDS = 20` i `MAX_PLAYERS = 10`; zastąpiono przyciski wyboru rund sliderem `<input type="range" min="1" max="20">` w lobby i na podium (TV oraz telefon Hosta).
+4. **Dołączanie nowych graczy przy ponownej grze**: `joinRoom` dopuszcza nowych graczy również w fazie `PODIUM`, a przycisk „Zagraj jeszcze raz” na ekranie podium przenosi pokój do `LOBBY` z zachowaniem dotychczasowych graczy i ustawień oraz widocznym kodem QR.
+
+### Konsekwencje
+- Tempo gry rośnie wraz z jej przebiegiem i zawsze kulminuje przeszkadzajkami w finale.
+- Nowi gracze mogą dołączyć do istniejącej ekipy przed kolejną rozgrywką bez zakładania nowego pokoju.
+
+## ADR-017: Konteneryzacja serwera produkcyjnego w Dockerze (`Dockerfile` + `docker-compose.yml`)
+- **Data**: 2026-12-24
+- **Status**: Zaakceptowane
+
+### Kontekst
+Po restarcie maszyny serwer aplikacji nie uruchamiał się automatycznie (w przeciwieństwie do kontenera `cloudflared` i pozostałych usług w Dockerze), a na hoście domyślny `PATH` wskazywał na Node `v18` zamiast wymaganego `v24`. Dodatkowo brak limitów zasobów i brak pliku swap na VM doprowadził do zawieszenia maszyny przy buildzie.
+
+### Decyzja
+1. **Multi-stage `Dockerfile` (`node:24-slim`)**: Etap `builder` buduje klienta Vite (przyjmując `VITE_CLERK_PUBLISHABLE_KEY` i `VITE_APPINSIGHTS_CONNECTION_STRING` jako `ARG`) oraz serwer TypeScript; etap `runner` instaluje wyłącznie zależności produkcyjne (`npm ci --omit=dev`) i kopiuje `dist/`, `dist-server/` oraz `data/questions.pl.json`.
+2. **`docker-compose.yml`**: Pojedyncza usługa `ktotowie` z `restart: unless-stopped`, mapowaniem `3001:3001` (zgodnym z istniejącym tunelem `cloudflared` bez zmian w Cloudflare), `env_file: .env`, limitem pamięci `mem_limit: 512m` oraz wbudowanym `healthcheck` na `http://127.0.0.1:3001/`.
+3. **`.dockerignore`**: Wyklucza `node_modules`, artefakty builda, `.git`, `.env` oraz lokalne katalogi danych (`data/decks`, `data/sessions`, `data/statistics`).
+
+### Konsekwencje
+- Gra wstaje automatycznie po restarcie VM lub awarii procesu, bez potrzeby osobnej usługi `systemd`.
+- Wersja Node.js (`24`) jest przypięta w obrazie i niezależna od konfiguracji `nvm` na hoście.
+- Wdrożenie nowej wersji sprowadza się do `docker compose up -d --build`.
+
+
 
 
 
