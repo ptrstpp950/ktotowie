@@ -15,7 +15,7 @@ const FAQ = [
   },
   {
     question: 'Ile osób może grać?',
-    answer: 'W jednym pokoju może grać do 8 osób. Każdy gracz dołącza na swoim telefonie.'
+    answer: 'W jednym pokoju może grać do 10 osób. Każdy gracz dołącza na swoim telefonie.'
   },
   {
     question: 'Czy muszę zakładać konto?',
@@ -84,7 +84,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="home-intro-tags">
               <span>📺 Jeden ekran</span>
               <span>📱 Telefony w dłoń</span>
-              <span>🎉 Do 8 graczy</span>
+              <span>🎉 Do 10 graczy</span>
               <span>🤖 Własne quizy przez AI (MCP)</span>
             </div>
           </div>

@@ -440,12 +440,9 @@ describe('GameEngine shared multi-player deck pool', () => {
     expect(latestState!.phase).toBe('VOTING');
     expect(latestState!.votingOptions.map((c) => c.id).sort()).toEqual([catIdA, catIdB].sort());
 
-    // Round 1: both vote for deckA's Film category
+    // Round 1: both vote for deckA's Film category (no power-up phase on round 1 of 2)
     expect(engine.submitVote(initial.code, 'p1', catIdA)).toBe(true);
     expect(engine.submitVote(initial.code, 'p2', catIdA)).toBe(true);
-    expect(latestState!.phase).toBe('POWERUP_SELECT');
-    expect(engine.submitPowerUpTarget(initial.code, 'p1', 'p2')).toBe(true);
-    expect(engine.submitPowerUpTarget(initial.code, 'p2', 'p1')).toBe(true);
     expect(latestState!.phase).toBe('QUESTION');
     expect(latestState!.currentQuestion?.id).toBe(`deck:${deckA.id}:q1`);
     expect(latestState!.currentQuestion?.question).toContain('Diunę');

@@ -1,7 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
-import { SignInButton, useAuth } from '@clerk/react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useAuth } from '@clerk/react';
+import { UnifiedAuthModalButton } from '../components/UnifiedEmailAuth';
 import {
   AVATARS,
+  MAX_PLAYERS,
+  MAX_ROUNDS,
   POWERUP_INFO,
   type CustomDeckSummary,
   type JoinRoomAck,
@@ -12,6 +15,13 @@ import { TimerBar } from '../components/TimerBar';
 
 const LETTERS = ['A', 'B', 'C', 'D'] as const;
 const HAS_CLERK = Boolean(import.meta.env.VITE_CLERK_PUBLISHABLE_KEY);
+const ACTIVE_ROOM_KEY = 'wtp_active_room';
+
+interface JoinedSession {
+  roomCode: string;
+  name: string;
+  avatarId: string;
+}
 
 interface PlayerAuthProps {
   isSignedIn: boolean;
@@ -48,8 +58,11 @@ export function PlayerPage() {
 
 function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
   const params = useMemo(() => new URLSearchParams(window.location.search), []);
+  const urlRoomCode = useMemo(() => (params.get('room') ?? '').trim().toUpperCase(), [params]);
   const [playerId] = useState(getOrCreatePlayerId);
-  const [roomCode, setRoomCode] = useState(() => (params.get('room') ?? '').toUpperCase());
+  const [roomCode, setRoomCode] = useState(
+    () => urlRoomCode || (sessionStorage.getItem(ACTIVE_ROOM_KEY) ?? '').trim().toUpperCase()
+  );
   const [name, setName] = useState(() => localStorage.getItem('wtp_player_name') ?? '');
   const [avatarId, setAvatarId] = useState(
     () => localStorage.getItem('wtp_player_avatar') ?? AVATARS[0].id
@@ -58,6 +71,8 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
   const [decks, setDecks] = useState<CustomDeckSummary[]>([]);
   const [deckError, setDeckError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const joinedSessionRef = useRef<JoinedSession | null>(null);
+  const rejoinInFlightRef = useRef(false);
 
   // Interactive power-up states reset on each new question
   const [iceHits, setIceHits] = useState<number[]>([0, 0, 0, 0]);
@@ -69,14 +84,113 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
     [room, playerId]
   );
 
+  const emitJoin = useCallback(
+    (session: JoinedSession, opts?: { silentError?: boolean; force?: boolean }) => {
+      if (rejoinInFlightRef.current && !opts?.force) return;
+      rejoinInFlightRef.current = true;
+      getSocket().emit(
+        'player:join',
+        {
+          roomCode: session.roomCode,
+          playerId,
+          name: session.name,
+          avatarId: session.avatarId
+        },
+        (res: JoinRoomAck) => {
+          rejoinInFlightRef.current = false;
+          if (res.ok && res.state) {
+            joinedSessionRef.current = {
+              roomCode: res.state.code,
+              name: session.name,
+              avatarId: session.avatarId
+            };
+            sessionStorage.setItem(ACTIVE_ROOM_KEY, res.state.code);
+            window.history.replaceState({}, '', `/join?room=${encodeURIComponent(res.state.code)}`);
+            setRoomCode(res.state.code);
+            setRoom(res.state);
+            setError(null);
+          } else {
+            joinedSessionRef.current = null;
+            sessionStorage.removeItem(ACTIVE_ROOM_KEY);
+            setRoom(null);
+            if (!opts?.silentError) {
+              setError(res.error ?? 'Nie udało się dołączyć do pokoju.');
+            }
+          }
+        }
+      );
+    },
+    [playerId]
+  );
+
   useEffect(() => {
     const socket = getSocket();
+    let silentNextConnect = false;
     const onState = (next: RoomStatePublic) => setRoom(next);
+    const onDisconnect = () => {
+      rejoinInFlightRef.current = false;
+    };
+    const rejoinIfActive = () => {
+      const session = joinedSessionRef.current;
+      if (!session) return;
+      if (socket.connected) {
+        emitJoin(session);
+      } else {
+        rejoinInFlightRef.current = false;
+        socket.connect();
+      }
+    };
+    const onConnect = () => {
+      rejoinInFlightRef.current = false;
+      const session = joinedSessionRef.current;
+      if (session) {
+        const silentError = silentNextConnect;
+        silentNextConnect = false;
+        emitJoin(session, { silentError, force: true });
+      }
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        rejoinIfActive();
+      }
+    };
+    const onPageShow = () => {
+      rejoinIfActive();
+    };
+
     socket.on('room:state', onState);
+    socket.on('connect', onConnect);
+    socket.on('disconnect', onDisconnect);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pageshow', onPageShow);
+
+    // Auto-rejoin if the mobile browser reloaded the tab while the player was in a room
+    const savedActiveRoom = (sessionStorage.getItem(ACTIVE_ROOM_KEY) ?? '').trim().toUpperCase();
+    const savedName = (localStorage.getItem('wtp_player_name') ?? '').trim();
+    const savedAvatar = localStorage.getItem('wtp_player_avatar') ?? AVATARS[0].id;
+    const targetRoom = urlRoomCode || savedActiveRoom;
+    if (savedActiveRoom && targetRoom === savedActiveRoom && savedName && !joinedSessionRef.current) {
+      const session: JoinedSession = {
+        roomCode: savedActiveRoom,
+        name: savedName,
+        avatarId: savedAvatar
+      };
+      joinedSessionRef.current = session;
+      if (socket.connected) {
+        emitJoin(session, { silentError: true });
+      } else {
+        silentNextConnect = true;
+      }
+    }
+
     return () => {
       socket.off('room:state', onState);
+      socket.off('connect', onConnect);
+      socket.off('disconnect', onDisconnect);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('pageshow', onPageShow);
     };
-  }, []);
+  }, [emitJoin, urlRoomCode]);
 
   // Reset power-up obstacles when a new question starts
   const questionId = room?.currentQuestion?.id;
@@ -126,17 +240,7 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
     localStorage.setItem('wtp_player_name', cleanedName);
     localStorage.setItem('wtp_player_avatar', avatarId);
 
-    getSocket().emit(
-      'player:join',
-      { roomCode: cleanedCode, playerId, name: cleanedName, avatarId },
-      (res: JoinRoomAck) => {
-        if (res.ok && res.state) {
-          setRoom(res.state);
-        } else {
-          setError(res.error ?? 'Nie udało się dołączyć do pokoju.');
-        }
-      }
-    );
+    emitJoin({ roomCode: cleanedCode, name: cleanedName, avatarId });
   };
 
   if (!room || !me) {
@@ -211,7 +315,7 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
     getSocket().emit('player:vote', { roomCode: room.code, playerId, categoryId });
   };
 
-  const throwPowerUp = (targetPlayerId: string) => {
+  const throwPowerUp = (targetPlayerId: string | null) => {
     getSocket().emit('player:powerup', { roomCode: room.code, playerId, targetPlayerId });
   };
 
@@ -356,11 +460,9 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
       )}
 
       {!isSignedIn && HAS_CLERK && (
-        <SignInButton mode="modal">
-          <button type="button" className="room-decks-signin-btn">
-            🔑 Zaloguj się, aby dorzucić swój quiz
-          </button>
-        </SignInButton>
+        <UnifiedAuthModalButton className="room-decks-signin-btn">
+          🔑 Zaloguj się, aby dorzucić swój quiz
+        </UnifiedAuthModalButton>
       )}
     </div>
   ) : null;
@@ -387,24 +489,28 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
           <div style={{ fontSize: '3.2rem' }}>{myAvatar.emoji}</div>
           <h2 style={{ margin: 0 }}>Jesteś w pokoju {room.code}!</h2>
           <p style={{ color: 'var(--muted)', margin: 0 }}>
-            Graczy w lobby: {room.players.length}. Patrz na ekran telewizora.
+            Graczy w lobby: {room.players.length}/{MAX_PLAYERS}. Patrz na ekran telewizora.
           </p>
           {deckPoolPanel}
           {me.isHost && (
             <>
               <div className="rounds-picker" style={{ justifyContent: 'center' }}>
-                <span style={{ fontWeight: 700, color: 'var(--muted)', width: '100%' }}>
-                  Liczba rund:
-                </span>
-                {[1, 2, 3, 5, 8].map((n) => (
-                  <button
-                    key={n}
-                    className={`round-chip ${room.totalRounds === n ? 'active' : ''}`}
-                    onClick={() => setRounds(n)}
-                  >
-                    {n}
-                  </button>
-                ))}
+                <label className="rounds-slider-label" htmlFor="phone-lobby-rounds">
+                  Liczba rund: <strong className="rounds-slider-value">{room.totalRounds}</strong>
+                </label>
+                <div className="rounds-slider-wrap">
+                  <span>1</span>
+                  <input
+                    id="phone-lobby-rounds"
+                    type="range"
+                    className="rounds-slider"
+                    min={1}
+                    max={MAX_ROUNDS}
+                    value={room.totalRounds}
+                    onChange={(e) => setRounds(Number(e.target.value))}
+                  />
+                  <span>{MAX_ROUNDS}</span>
+                </div>
               </div>
               <div className="categories-picker" style={{ textAlign: 'left' }}>
                 <div className="categories-picker-header">
@@ -478,7 +584,7 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
 
           {me.hasPickedPowerUp ? (
             <div className="card" style={{ textAlign: 'center' }}>
-              <h3>🎯 Przeszkadzajka wysłana!</h3>
+              <h3>✅ Wybór zapisany!</h3>
               <p style={{ color: 'var(--muted)', margin: 0 }}>Przygotuj się na pytanie...</p>
             </div>
           ) : (
@@ -501,6 +607,14 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
                     </button>
                   );
                 })}
+                <button
+                  type="button"
+                  className="phone-choice-btn phone-choice-skip"
+                  onClick={() => throwPowerUp(null)}
+                >
+                  <span style={{ fontSize: '1.6rem' }}>🕊️</span>
+                  <span>Nie rzucaj przeszkadzajki</span>
+                </button>
               </div>
             </>
           )}
@@ -626,24 +740,26 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
           {room.phase === 'PODIUM' && me.isHost && (
             <>
               <div className="rounds-picker" style={{ justifyContent: 'center', marginTop: 6 }}>
-                <span style={{ fontWeight: 700, color: 'var(--muted)', width: '100%' }}>
-                  Liczba rund na rewanż:
-                </span>
-                {[1, 2, 3, 5, 8].map((n) => (
-                  <button
-                    key={n}
-                    className={`round-chip ${room.totalRounds === n ? 'active' : ''}`}
-                    onClick={() => setRounds(n)}
-                  >
-                    {n}
-                  </button>
-                ))}
+                <label className="rounds-slider-label" htmlFor="phone-podium-rounds">
+                  Liczba rund na rewanż:{' '}
+                  <strong className="rounds-slider-value">{room.totalRounds}</strong>
+                </label>
+                <div className="rounds-slider-wrap">
+                  <span>1</span>
+                  <input
+                    id="phone-podium-rounds"
+                    type="range"
+                    className="rounds-slider"
+                    min={1}
+                    max={MAX_ROUNDS}
+                    value={room.totalRounds}
+                    onChange={(e) => setRounds(Number(e.target.value))}
+                  />
+                  <span>{MAX_ROUNDS}</span>
+                </div>
               </div>
-              <button className="btn-primary" onClick={startGame}>
+              <button className="btn-primary" onClick={restartToLobby}>
                 🔥 Zagraj jeszcze raz
-              </button>
-              <button className="btn-secondary" onClick={restartToLobby}>
-                ↩️ Wróć do lobby
               </button>
             </>
           )}

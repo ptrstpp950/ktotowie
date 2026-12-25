@@ -239,6 +239,21 @@
   color: #143b29;
 }
 
+.tv-screen .rounds-slider-value,
+.phone-screen .rounds-slider-value {
+  color: #087451;
+}
+
+.tv-screen .rounds-slider,
+.phone-screen .rounds-slider {
+  accent-color: #087451;
+}
+
+.phone-screen .phone-choice-skip {
+  background: #f5f2e6;
+  border-style: dashed;
+}
+
 .tv-screen .tv-active-deck-badge,
 .tv-screen .tv-default-bank-toggle,
 .phone-screen .default-bank-toggle,

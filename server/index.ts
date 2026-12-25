@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import { clerkMiddleware, getAuth, verifyToken } from '@clerk/express';
 import { Server } from 'socket.io';
 import { DeckStore, DeckValidationError } from './deckStore.js';
+import { httpsRedirectMiddleware } from './httpsRedirect.js';
 import { createMcpRouter } from './mcpServer.js';
 import { GameEngine } from './gameEngine.js';
 import { QuestionStore } from './questionStore.js';
@@ -53,6 +54,8 @@ const clerkPublishableKey =
 const clerkSecretKey = process.env.CLERK_SECRET_KEY;
 
 const app = express();
+app.set('trust proxy', 1);
+app.use(httpsRedirectMiddleware);
 app.use(express.json({ limit: '2mb' }));
 app.use(
   clerkMiddleware({
@@ -472,7 +475,7 @@ io.on('connection', (socket) => {
     }: {
       roomCode: string;
       playerId: string;
-      targetPlayerId: string;
+      targetPlayerId: string | null;
     }) => {
       engine.submitPowerUpTarget(roomCode, playerId, targetPlayerId);
     }

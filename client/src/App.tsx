@@ -3,6 +3,7 @@ import { HomePage } from './pages/HomePage';
 import { TvPage } from './pages/TvPage';
 import { PlayerPage } from './pages/PlayerPage';
 import { DecksPage } from './pages/DecksPage';
+import { McpGuidePage } from './pages/McpGuidePage';
 import { resolveTheme } from '../../shared/theme';
 import { initClientTelemetry, trackClientPageView } from './telemetry';
 
@@ -60,6 +61,10 @@ export function App() {
 
   if (route.startsWith('/decks')) {
     return <DecksPage onNavigate={navigate} />;
+  }
+
+  if (route === '/mcp' || route.startsWith('/mcp/')) {
+    return <McpGuidePage onNavigate={navigate} />;
   }
 
   return <HomePage onNavigate={navigate} />;

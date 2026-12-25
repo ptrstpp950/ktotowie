@@ -345,6 +345,16 @@ html[data-theme='christmas'] .phone-screen .avatar-btn.selected {
   color: #fff;
 }
 
+html[data-theme='christmas'] .tv-screen .rounds-slider-value,
+html[data-theme='christmas'] .phone-screen .rounds-slider-value {
+  color: var(--xmas-cranberry);
+}
+
+html[data-theme='christmas'] .tv-screen .rounds-slider,
+html[data-theme='christmas'] .phone-screen .rounds-slider {
+  accent-color: var(--xmas-pine);
+}
+
 html[data-theme='christmas'] .tv-screen .timer-fill,
 html[data-theme='christmas'] .phone-screen .timer-fill,
 html[data-theme='christmas'] .tv-screen .vote-bar-fill {

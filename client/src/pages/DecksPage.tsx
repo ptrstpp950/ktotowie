@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   Show,
-  SignInButton,
-  SignUpButton,
   useAuth,
   UserButton,
   useUser
 } from '@clerk/react';
 import type { CustomDeck, CustomDeckSummary } from '../../../shared/types';
+import { UnifiedEmailAuthForm } from '../components/UnifiedEmailAuth';
 
 interface DecksPageProps {
   onNavigate: (path: string) => void;
@@ -139,6 +138,15 @@ function DecksPageWithClerk({ onNavigate }: DecksPageProps) {
 
   const [saving, setSaving] = useState(false);
   const [submittingId, setSubmittingId] = useState<string | null>(null);
+  const [mcpCopied, setMcpCopied] = useState(false);
+
+  const mcpUrl = `${window.location.origin}/mcp`;
+  const handleCopyMcpUrl = () => {
+    void navigator.clipboard?.writeText(mcpUrl).then(() => {
+      setMcpCopied(true);
+      setTimeout(() => setMcpCopied(false), 2000);
+    });
+  };
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -431,20 +439,11 @@ function DecksPageWithClerk({ onNavigate }: DecksPageProps) {
                   <h2 className="auth-card-title">Zaloguj się jako twórca baz pytań</h2>
                   <p className="auth-card-subtitle">
                     Gracze na telewizorze i telefonach <strong>nie potrzebują konta</strong> —
-                    dołączają kodem pokoju lub QR. Zaloguj się, aby tworzyć, zapisywać i udostępniać
-                    własne zestawy pytań.
+                    dołączają kodem pokoju lub QR. Zaloguj się, aby tworzyć własne zestawy pytań
+                    ręcznie lub automatycznie przez <strong>AI (MCP: {mcpUrl})</strong>.
                   </p>
                   <div className="auth-actions">
-                    <SignInButton mode="modal">
-                      <button type="button" className="btn-primary">
-                        🔓 Zaloguj się
-                      </button>
-                    </SignInButton>
-                    <SignUpButton mode="modal">
-                      <button type="button" className="btn-secondary">
-                        ✨ Załóż konto
-                      </button>
-                    </SignUpButton>
+                    <UnifiedEmailAuthForm />
                   </div>
                 </div>
               </section>
@@ -453,6 +452,38 @@ function DecksPageWithClerk({ onNavigate }: DecksPageProps) {
             <Show when="signed-in">
               {mode === 'list' ? (
                 <section className="decks-list-section">
+                  <div className="card mcp-promo-card">
+                    <div className="mcp-promo-head">
+                      <div>
+                        <span className="mcp-promo-badge">🤖 NOWOŚĆ · MCP + OAuth 2.1</span>
+                        <h2 className="mcp-promo-title">Dodawaj pytania przez AI (Claude, ChatGPT, Cursor, Copilot)</h2>
+                        <p className="mcp-promo-desc">
+                          Podłącz swój ulubiony czat AI bezpośrednio do swojego konta w <strong>Kto to wie</strong>.
+                          Wklej poniższy adres serwera MCP, zaloguj się mailem i poproś np.:
+                          <em> „Utwórz quiz o filmach lat 90. z 15 pytaniami”</em> — pojawi się tutaj automatycznie.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="mcp-url-row">
+                      <code className="mcp-url-code">{mcpUrl}</code>
+                      <button type="button" className="btn-secondary mcp-copy-btn" onClick={handleCopyMcpUrl}>
+                        {mcpCopied ? '✅ Skopiowano!' : '📋 Kopiuj adres MCP'}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-secondary mcp-copy-btn"
+                        onClick={() => onNavigate('/mcp')}
+                      >
+                        📖 Instrukcja →
+                      </button>
+                    </div>
+                    <p className="mcp-promo-tools">
+                      Dostępne narzędzia: <code>list_my_decks</code> · <code>create_deck</code> ·{' '}
+                      <code>add_questions</code> · <code>get_deck</code> · <code>delete_question</code> ·{' '}
+                      <code>delete_deck</code> · <code>submit_deck_for_review</code>
+                    </p>
+                  </div>
+
                   {loading ? (
                     <div className="card decks-empty">Ładowanie baz pytań...</div>
                   ) : decks.length === 0 ? (

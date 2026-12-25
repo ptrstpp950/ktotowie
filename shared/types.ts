@@ -9,6 +9,9 @@ export type GamePhase =
 
 export type PowerUpType = 'freeze' | 'slime' | 'bomb';
 
+export const MAX_PLAYERS = 10;
+export const MAX_ROUNDS = 20;
+
 export interface AvatarOption {
   id: string;
   emoji: string;

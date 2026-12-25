@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import {
   AVATARS,
+  MAX_PLAYERS,
+  MAX_ROUNDS,
   POWERUP_INFO,
   type CreateRoomAck,
   type RoomStatePublic
@@ -19,49 +21,65 @@ export function TvPage() {
   const [room, setRoom] = useState<RoomStatePublic | null>(null);
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
+  const roomCodeRef = useRef<string | null>(
+    new URLSearchParams(window.location.search).get('room')?.trim().toUpperCase() || null
+  );
 
   useEffect(() => {
     const socket = getSocket();
-    const params = new URLSearchParams(window.location.search);
-    const existingCode = params.get('room');
 
-    const initRoom = () => {
-      if (existingCode) {
-        socket.emit('tv:attach_room', existingCode, (res: CreateRoomAck) => {
+    const createNewRoom = () => {
+      socket.emit('tv:create_room', (created: CreateRoomAck) => {
+        if (created.ok && created.state) {
+          roomCodeRef.current = created.state.code;
+          setRoom(created.state);
+          setError(null);
+          window.history.replaceState({}, '', `/tv?room=${created.state.code}`);
+        } else {
+          setError(created.error ?? 'Nie udało się utworzyć pokoju.');
+        }
+      });
+    };
+
+    const attachOrCreateRoom = () => {
+      const code = roomCodeRef.current;
+      if (code) {
+        socket.emit('tv:attach_room', code, (res: CreateRoomAck) => {
           if (res.ok && res.state) {
+            roomCodeRef.current = res.state.code;
             setRoom(res.state);
+            setError(null);
           } else {
-            socket.emit('tv:create_room', (created: CreateRoomAck) => {
-              if (created.ok && created.state) {
-                setRoom(created.state);
-                window.history.replaceState({}, '', `/tv?room=${created.state.code}`);
-              }
-            });
+            createNewRoom();
           }
         });
       } else {
-        socket.emit('tv:create_room', (res: CreateRoomAck) => {
-          if (res.ok && res.state) {
-            setRoom(res.state);
-            window.history.replaceState({}, '', `/tv?room=${res.state.code}`);
-          } else {
-            setError(res.error ?? 'Nie udało się utworzyć pokoju.');
-          }
-        });
+        createNewRoom();
       }
     };
 
     const onState = (next: RoomStatePublic) => setRoom(next);
+    const onVisibilityChange = () => {
+      if (document.visibilityState !== 'visible') return;
+      if (socket.connected) {
+        if (roomCodeRef.current) attachOrCreateRoom();
+      } else {
+        socket.connect();
+      }
+    };
+
     socket.on('room:state', onState);
+    socket.on('connect', attachOrCreateRoom);
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     if (socket.connected) {
-      initRoom();
-    } else {
-      socket.once('connect', initRoom);
+      attachOrCreateRoom();
     }
 
     return () => {
       socket.off('room:state', onState);
+      socket.off('connect', attachOrCreateRoom);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, []);
 
@@ -179,7 +197,7 @@ export function TvPage() {
 
           <div className="tv-players-panel">
             <h1 className="tv-phase-title" style={{ textAlign: 'left' }}>
-              Zawodnicy w studiu ({room.players.length}/8)
+              Zawodnicy w studiu ({room.players.length}/{MAX_PLAYERS})
             </h1>
 
             {room.players.length === 0 ? (
@@ -205,16 +223,22 @@ export function TvPage() {
 
             <div className="tv-lobby-controls">
               <div className="rounds-picker">
-                <span style={{ fontWeight: 700, color: 'var(--muted)' }}>Rundy:</span>
-                {[1, 2, 3, 5, 8].map((n) => (
-                  <button
-                    key={n}
-                    className={`round-chip ${room.totalRounds === n ? 'active' : ''}`}
-                    onClick={() => setRounds(n)}
-                  >
-                    {n}
-                  </button>
-                ))}
+                <label className="rounds-slider-label" htmlFor="tv-lobby-rounds">
+                  Rundy: <strong className="rounds-slider-value">{room.totalRounds}</strong>
+                </label>
+                <div className="rounds-slider-wrap">
+                  <span>1</span>
+                  <input
+                    id="tv-lobby-rounds"
+                    type="range"
+                    className="rounds-slider"
+                    min={1}
+                    max={MAX_ROUNDS}
+                    value={room.totalRounds}
+                    onChange={(e) => setRounds(Number(e.target.value))}
+                  />
+                  <span>{MAX_ROUNDS}</span>
+                </div>
               </div>
 
               {room.addedDecks.length > 0 && (
@@ -422,24 +446,27 @@ export function TvPage() {
           )}
 
           <div className="rounds-picker" style={{ justifyContent: 'center', marginTop: 8 }}>
-            <span style={{ fontWeight: 700, color: 'var(--muted)' }}>Liczba rund:</span>
-            {[1, 2, 3, 5, 8].map((n) => (
-              <button
-                key={n}
-                className={`round-chip ${room.totalRounds === n ? 'active' : ''}`}
-                onClick={() => setRounds(n)}
-              >
-                {n}
-              </button>
-            ))}
+            <label className="rounds-slider-label" htmlFor="tv-podium-rounds">
+              Liczba rund: <strong className="rounds-slider-value">{room.totalRounds}</strong>
+            </label>
+            <div className="rounds-slider-wrap">
+              <span>1</span>
+              <input
+                id="tv-podium-rounds"
+                type="range"
+                className="rounds-slider"
+                min={1}
+                max={MAX_ROUNDS}
+                value={room.totalRounds}
+                onChange={(e) => setRounds(Number(e.target.value))}
+              />
+              <span>{MAX_ROUNDS}</span>
+            </div>
           </div>
 
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', justifyContent: 'center' }}>
-            <button className="btn-primary" onClick={startGame}>
+            <button className="btn-primary" onClick={restart}>
               🔥 Zagraj jeszcze raz
-            </button>
-            <button className="btn-secondary" onClick={restart}>
-              ↩️ Wróć do lobby
             </button>
           </div>
         </section>
