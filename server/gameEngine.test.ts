@@ -211,8 +211,13 @@ describe('GameEngine', () => {
     const { code } = engine.createRoom('tv-1');
     engine.joinRoom(code, 's1', 'p1', 'Host', 'wizard');
 
-    // Empty selection is rejected
-    expect(engine.setEnabledCategories(code, [])).toBeNull();
+    // Invalid-only selection is rejected
+    expect(engine.setEnabledCategories(code, ['non-existent'])).toBeNull();
+
+    // Deselecting all categories is allowed in lobby, but blocks starting the game
+    const cleared = engine.setEnabledCategories(code, []);
+    expect(cleared?.enabledCategoryIds).toEqual([]);
+    expect(engine.startGame(code).ok).toBe(false);
 
     // Selecting a single category skips VOTING and goes straight to QUESTION (solo)
     const updated = engine.setEnabledCategories(code, ['cat-b']);

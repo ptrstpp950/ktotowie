@@ -593,10 +593,18 @@ input {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
   font-weight: 700;
   font-size: 0.9rem;
   color: var(--muted);
+}
+
+.categories-picker-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .cat-all-btn {

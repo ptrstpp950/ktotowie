@@ -346,7 +346,6 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
   const toggleCategory = (categoryId: string) => {
     const enabled = new Set(room.enabledCategoryIds);
     if (enabled.has(categoryId)) {
-      if (enabled.size <= 1) return;
       enabled.delete(categoryId);
     } else {
       enabled.add(categoryId);
@@ -361,6 +360,13 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
     getSocket().emit('room:set_categories', {
       roomCode: room.code,
       categoryIds: room.availableCategories.map((c) => c.id)
+    });
+  };
+
+  const deselectAllCategories = () => {
+    getSocket().emit('room:set_categories', {
+      roomCode: room.code,
+      categoryIds: []
     });
   };
 
@@ -524,11 +530,18 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
                   <span>
                     Kategorie ({room.enabledCategoryIds.length}/{room.availableCategories.length}):
                   </span>
-                  {room.enabledCategoryIds.length < room.availableCategories.length && (
-                    <button className="cat-all-btn" onClick={selectAllCategories}>
-                      Wszystkie
-                    </button>
-                  )}
+                  <div className="categories-picker-actions">
+                    {room.enabledCategoryIds.length < room.availableCategories.length && (
+                      <button type="button" className="cat-all-btn" onClick={selectAllCategories}>
+                        Zaznacz wszystkie
+                      </button>
+                    )}
+                    {room.enabledCategoryIds.length > 0 && (
+                      <button type="button" className="cat-all-btn" onClick={deselectAllCategories}>
+                        Odznacz wszystkie
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <div className="category-chips">
                   {room.availableCategories.map((cat) => {
@@ -546,7 +559,11 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
                   })}
                 </div>
               </div>
-              <button className="btn-primary" onClick={startGame}>
+              <button
+                className="btn-primary"
+                disabled={room.enabledCategoryIds.length === 0}
+                onClick={startGame}
+              >
                 🚀 Rozpocznij grę
               </button>
             </>

@@ -259,7 +259,11 @@ export class GameEngine {
       const validCategoryIds = new Set(roomQuestionStore.getCategories().map((c) => c.id));
       const filteredCategories = snapshot.enabledCategoryIds.filter((id) => validCategoryIds.has(id));
       const enabledCategoryIds = new Set(
-        filteredCategories.length > 0 ? filteredCategories : [...validCategoryIds]
+        snapshot.enabledCategoryIds.length === 0
+          ? []
+          : filteredCategories.length > 0
+            ? filteredCategories
+            : [...validCategoryIds]
       );
 
       const players = new Map<string, PlayerInternal>();
@@ -614,7 +618,7 @@ export class GameEngine {
     if (!room || (room.phase !== 'LOBBY' && room.phase !== 'PODIUM')) return null;
     const validIds = new Set(this.getRoomQuestionStore(room).getCategories().map((c) => c.id));
     const filtered = categoryIds.filter((id) => validIds.has(id));
-    if (filtered.length === 0) return null;
+    if (categoryIds.length > 0 && filtered.length === 0) return null;
     room.enabledCategoryIds = new Set(filtered);
     const state = this.getPublicState(room);
     this.callbacks.onStateChange(room.code, state);
@@ -627,6 +631,9 @@ export class GameEngine {
     if (!room) return { ok: false, error: 'Pokój nie istnieje.' };
     if (room.players.size === 0) {
       return { ok: false, error: 'Potrzebny jest co najmniej 1 gracz.' };
+    }
+    if (room.enabledCategoryIds.size === 0) {
+      return { ok: false, error: 'Wybierz co najmniej 1 kategorię.' };
     }
 
     room.statisticsGameId = randomUUID();

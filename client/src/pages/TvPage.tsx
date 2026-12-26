@@ -125,7 +125,6 @@ export function TvPage() {
   const toggleCategory = (categoryId: string) => {
     const enabled = new Set(room.enabledCategoryIds);
     if (enabled.has(categoryId)) {
-      if (enabled.size <= 1) return;
       enabled.delete(categoryId);
     } else {
       enabled.add(categoryId);
@@ -140,6 +139,13 @@ export function TvPage() {
     getSocket().emit('room:set_categories', {
       roomCode: room.code,
       categoryIds: room.availableCategories.map((c) => c.id)
+    });
+  };
+
+  const deselectAllCategories = () => {
+    getSocket().emit('room:set_categories', {
+      roomCode: room.code,
+      categoryIds: []
     });
   };
 
@@ -273,11 +279,18 @@ export function TvPage() {
                 <span>
                   Kategorie ({room.enabledCategoryIds.length}/{room.availableCategories.length}):
                 </span>
-                {room.enabledCategoryIds.length < room.availableCategories.length && (
-                  <button className="cat-all-btn" onClick={selectAllCategories}>
-                    Zaznacz wszystkie
-                  </button>
-                )}
+                <div className="categories-picker-actions">
+                  {room.enabledCategoryIds.length < room.availableCategories.length && (
+                    <button type="button" className="cat-all-btn" onClick={selectAllCategories}>
+                      Zaznacz wszystkie
+                    </button>
+                  )}
+                  {room.enabledCategoryIds.length > 0 && (
+                    <button type="button" className="cat-all-btn" onClick={deselectAllCategories}>
+                      Odznacz wszystkie
+                    </button>
+                  )}
+                </div>
               </div>
               <div className="category-chips">
                 {room.availableCategories.map((cat) => {
@@ -299,7 +312,7 @@ export function TvPage() {
             <div>
               <button
                 className="btn-primary"
-                disabled={room.players.length === 0}
+                disabled={room.players.length === 0 || room.enabledCategoryIds.length === 0}
                 onClick={startGame}
               >
                 🚀 Rozpocznij grę
