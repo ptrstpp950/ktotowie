@@ -1,3 +1,4 @@
+import { webcrypto } from 'node:crypto';
 import express from 'express';
 import { getAuth } from '@clerk/express';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -5,6 +6,13 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { z } from 'zod';
 import { DeckStore, DeckValidationError } from './deckStore.js';
 import type { CustomDeck } from '../shared/types.js';
+
+if (!globalThis.crypto) {
+  Object.defineProperty(globalThis, 'crypto', {
+    value: webcrypto,
+    configurable: true
+  });
+}
 
 export interface McpRouterOptions {
   deckStore: DeckStore;
