@@ -14,6 +14,10 @@ const FAQ = [
     answer: 'Otwórz ekran TV, a następnie zeskanuj telefonem kod QR lub wpisz kod pokoju w kontrolerze. Pierwszy gracz albo ekran TV może rozpocząć rozgrywkę.'
   },
   {
+    question: 'Czy mogę zagrać bez telewizora?',
+    answer: 'Tak. Jako wspólny ekran wystarczy laptop lub tablet, a jeśli macie tylko telefony — jedna osoba otwiera ekran TV (/tv) w jednej karcie, żeby utworzyć pokój i spisać 4-znakowy kod, po czym dołącza w drugiej karcie na /join. Wszystkie pytania, odpowiedzi, timer i wyniki widać bezpośrednio na telefonach graczy.'
+  },
+  {
     question: 'Ile osób może grać?',
     answer: 'W jednym pokoju może grać do 10 osób. Każdy gracz dołącza na swoim telefonie.'
   },
@@ -92,7 +96,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <span className="home-section-label">JAK ZACZĄĆ?</span>
             <h2>Trzy kroki do zabawy</h2>
             <ol>
-              <li><span>1</span><div><strong>Uruchom ekran TV</strong><small>To tutaj pojawią się pytania i wyniki.</small></div></li>
+              <li><span>1</span><div><strong>Uruchom ekran TV</strong><small>Na TV, laptopie, tablecie albo w drugiej karcie telefonu.</small></div></li>
               <li><span>2</span><div><strong>Dołącz telefonem</strong><small>Zeskanuj QR lub wpisz kod pokoju.</small></div></li>
               <li><span>3</span><div><strong>Grajcie razem!</strong><small>Wybierajcie kategorie i zdobywajcie punkty.</small></div></li>
             </ol>
@@ -107,7 +111,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div className="home-launchers">
             <button type="button" className="home-launch home-launch-tv" onClick={() => tvDialog.current?.showModal()}>
               <span className="home-launch-icon" aria-hidden="true">📺</span>
-              <span className="home-launch-content"><strong>Ekran TV</strong><small>Uruchom studio i utwórz pokój</small></span>
+              <span className="home-launch-content"><strong>Ekran TV</strong><small>Uruchom studio i utwórz pokój (TV, laptop lub telefon)</small></span>
               <span className="home-launch-arrow" aria-hidden="true">→</span>
             </button>
             <button type="button" className="home-launch home-launch-phone" onClick={() => onNavigate('/join')}>
@@ -151,7 +155,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <p>Wybierz sposób, który pasuje do Twojego ekranu:</p>
           <ol>
             <li><strong>Przeglądarka na telewizorze:</strong> otwórz na nim <code>{tvAddress}</code>.</li>
-            <li><strong>Komputer podłączony do TV:</strong> użyj kabla HDMI lub opcji przesyłania karty w przeglądarce Chrome.</li>
+            <li><strong>Laptop, tablet lub komputer przy TV:</strong> otwórz grę na tym ekranie, podłącz go przez HDMI albo prześlij kartę w przeglądarce Chrome.</li>
+            <li><strong>Bez TV (same telefony):</strong> otwórz <code>/tv</code> w jednej karcie, żeby utworzyć pokój i spisać 4-znakowy kod, a następnie dołącz w drugiej karcie na <code>/join</code>. Pytania, odpowiedzi i wyniki są widoczne na telefonach.</li>
           </ol>
           {isLocalhost && <p className="home-dialog-hint">Zastąp ADRES-KOMPUTERA i PORT adresem aplikacji dostępnym w sieci lokalnej. „localhost” na telewizorze oznacza sam telewizor.</p>}
           <button type="button" className="home-use-tv" onClick={() => { tvDialog.current?.close(); onNavigate('/tv'); }}>

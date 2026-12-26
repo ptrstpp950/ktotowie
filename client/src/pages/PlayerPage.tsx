@@ -300,6 +300,13 @@ function PlayerPageContent({ isSignedIn, getToken }: PlayerAuthProps) {
           <button type="submit" className="btn-primary" style={{ width: '100%' }}>
             🎮 Dołącz!
           </button>
+          <p className="join-intro" style={{ textAlign: 'center', fontSize: '0.88rem', marginTop: 12 }}>
+            Grasz bez TV? Otwórz{' '}
+            <a href="/tv" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold)', fontWeight: 700 }}>
+              ekran TV w nowej karcie
+            </a>
+            , spisz kod pokoju i wróć tutaj.
+          </p>
         </form>
       </main>
     );
