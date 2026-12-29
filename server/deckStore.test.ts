@@ -491,4 +491,55 @@ describe('GameEngine shared multi-player deck pool', () => {
     expect(afterRemoveB!.availableCategories.map((c) => c.id)).toEqual(['def-geo', 'def-hist']);
     expect(afterRemoveB!.enabledCategoryIds).toEqual(['def-geo', 'def-hist']);
   });
+
+  it('recognizes the TV socket and allows TV to add and manage decks', async () => {
+    const dir = await makeTestDir('engine-tv-deck');
+    const deckStore = new DeckStore(new LocalFileStorage(dir));
+    const tvDeck = await deckStore.create(
+      {
+        name: 'Quiz z TV',
+        categories: [
+          {
+            id: 'tv-cat',
+            name: 'Telewizja',
+            emoji: '📺',
+            questions: [
+              {
+                id: 'q1',
+                question: 'Przykładowe pytanie z TV?',
+                options: ['A', 'B', 'C', 'D'],
+                correctIndex: 0
+              }
+            ]
+          }
+        ]
+      },
+      'user_tv'
+    );
+
+    const engine = new GameEngine(createDefaultStore(), {
+      onStateChange: () => {},
+      buildJoinUrl: (code) => `http://localhost:5173/join?room=${code}`
+    });
+
+    const room = engine.createRoom('tv-socket');
+    engine.joinRoom(room.code, 'p1-socket', 'p1', 'Host', 'fox');
+    engine.joinRoom(room.code, 'p2-socket', 'p2', 'Gość', 'panda');
+
+    expect(engine.isTvSocket(room.code, 'tv-socket')).toBe(true);
+    expect(engine.isTvSocket(room.code, 'p1-socket')).toBe(false);
+    expect(engine.isTvSocket('UNKNOWN', 'tv-socket')).toBe(false);
+
+    const afterTvAdd = engine.addDeckToRoom(room.code, tvDeck, 'tv', 'TV');
+    expect(afterTvAdd).not.toBeNull();
+    expect(afterTvAdd!.addedDecks).toEqual([
+      { id: tvDeck.id, name: 'Quiz z TV', addedByPlayerId: 'tv', addedByName: 'TV' }
+    ]);
+    expect(afterTvAdd!.enabledCategoryIds).toContain(`deck:${tvDeck.id}:tv-cat`);
+
+    // TV and Host can remove a TV-added deck; non-host players cannot
+    expect(engine.canRemoveDeck(room.code, 'tv-socket', tvDeck.id)).toBe(true);
+    expect(engine.canRemoveDeck(room.code, 'p1-socket', tvDeck.id)).toBe(true);
+    expect(engine.canRemoveDeck(room.code, 'p2-socket', tvDeck.id)).toBe(false);
+  });
 });

@@ -256,6 +256,10 @@
 
 .tv-screen .tv-active-deck-badge,
 .tv-screen .tv-default-bank-toggle,
+.tv-screen .default-bank-toggle,
+.tv-screen .room-deck-pill,
+.tv-screen .room-deck-add-chip,
+.tv-screen .room-decks-signin-btn,
 .phone-screen .default-bank-toggle,
 .phone-screen .room-deck-pill,
 .phone-screen .room-deck-add-chip,
@@ -266,18 +270,23 @@
 }
 
 .tv-screen .tv-default-bank-toggle.active,
+.tv-screen .default-bank-toggle.active,
 .phone-screen .default-bank-toggle.active {
   background: #ccebd6;
   color: #095d43;
 }
 
+.tv-screen .room-decks-panel,
 .phone-screen .room-decks-panel {
   background: #edf5ea;
   border: 1px solid #52665a;
 }
 
+.tv-screen .room-decks-header,
 .phone-screen .room-decks-header { color: #095d43; }
+.tv-screen .room-decks-error,
 .phone-screen .room-decks-error { color: #a32626; }
+.tv-screen .room-deck-remove,
 .phone-screen .room-deck-remove { color: #8b2222; }
 
 .tv-screen .timer-track,

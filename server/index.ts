@@ -353,8 +353,9 @@ io.on('connection', (socket) => {
         return;
       }
       const player = engine.getPlayerBySocket(payload.code, socket.id);
-      if (!player) {
-        ack?.({ ok: false, error: 'Musisz być graczem w tym pokoju, aby dorzucić quiz.' });
+      const isTv = !player && engine.isTvSocket(payload.code, socket.id);
+      if (!player && !isTv) {
+        ack?.({ ok: false, error: 'Musisz być graczem lub ekranem TV w tym pokoju, aby dorzucić quiz.' });
         return;
       }
       try {
@@ -372,7 +373,9 @@ io.on('connection', (socket) => {
           ack?.({ ok: false, error: 'Brak dostępu do wybranej prywatnej bazy pytań.' });
           return;
         }
-        const state = engine.addDeckToRoom(payload.code, deck, player.id, player.name);
+        const addedById = player ? player.id : 'tv';
+        const addedByName = player ? player.name : 'TV';
+        const state = engine.addDeckToRoom(payload.code, deck, addedById, addedByName);
         if (!state) {
           ack?.({ ok: false, error: 'Nie można dorzucić quizu w tej fazie gry.' });
           return;

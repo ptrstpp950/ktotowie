@@ -453,6 +453,11 @@ export class GameEngine {
     );
   }
 
+  isTvSocket(roomCode: string, socketId: string): boolean {
+    const room = this.rooms.get(roomCode.trim().toUpperCase());
+    return Boolean(room && room.hostSocketId === socketId);
+  }
+
   canControlRoom(roomCode: string, socketId: string): boolean {
     const room = this.rooms.get(roomCode.trim().toUpperCase());
     if (!room) return false;

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useAuth } from '@clerk/react';
 import QRCode from 'qrcode';
 import {
   AVATARS,
@@ -6,19 +7,41 @@ import {
   MAX_ROUNDS,
   POWERUP_INFO,
   type CreateRoomAck,
+  type CustomDeckSummary,
   type RoomStatePublic
 } from '../../../shared/types';
 import { getSocket } from '../lib/socket';
 import { TimerBar } from '../components/TimerBar';
+import { UnifiedAuthModalButton } from '../components/UnifiedEmailAuth';
 
 const LETTERS = ['A', 'B', 'C', 'D'] as const;
+const HAS_CLERK = Boolean(import.meta.env.VITE_CLERK_PUBLISHABLE_KEY);
+
+interface TvAuthProps {
+  isSignedIn: boolean;
+  getToken: () => Promise<string | null>;
+}
 
 function getAvatar(avatarId: string) {
   return AVATARS.find((a) => a.id === avatarId) ?? AVATARS[0];
 }
 
+function TvPageWithClerk() {
+  const { isSignedIn, getToken } = useAuth();
+  return <TvPageContent isSignedIn={Boolean(isSignedIn)} getToken={getToken} />;
+}
+
 export function TvPage() {
+  if (HAS_CLERK) {
+    return <TvPageWithClerk />;
+  }
+  return <TvPageContent isSignedIn={false} getToken={async () => null} />;
+}
+
+function TvPageContent({ isSignedIn, getToken }: TvAuthProps) {
   const [room, setRoom] = useState<RoomStatePublic | null>(null);
+  const [decks, setDecks] = useState<CustomDeckSummary[]>([]);
+  const [deckError, setDeckError] = useState<string | null>(null);
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
   const roomCodeRef = useRef<string | null>(
@@ -99,6 +122,31 @@ export function TvPage() {
       .catch(() => setQrDataUrl(''));
   }, [effectiveJoinUrl]);
 
+  useEffect(() => {
+    if (room?.phase !== 'LOBBY' && room?.phase !== 'PODIUM') return;
+    if (!isSignedIn) {
+      setDecks([]);
+      return;
+    }
+    let cancelled = false;
+    const loadDecks = async () => {
+      try {
+        const token = await getToken();
+        const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
+        const res = await fetch('/api/decks', { headers });
+        if (!res.ok) return;
+        const data = (await res.json()) as { decks?: CustomDeckSummary[] };
+        if (!cancelled) setDecks(data.decks ?? []);
+      } catch {
+        // Ignore deck list fetch errors so TV lobby remains usable
+      }
+    };
+    void loadDecks();
+    return () => {
+      cancelled = true;
+    };
+  }, [room?.phase, isSignedIn, getToken]);
+
   const sortedPlayers = useMemo(() => {
     if (!room) return [];
     return [...room.players].sort((a, b) => b.score - a.score);
@@ -149,12 +197,113 @@ export function TvPage() {
     });
   };
 
-  const toggleDefaultBank = () => {
-    getSocket().emit('room:set_default_bank', {
-      code: room.code,
-      include: !room.includeDefaultBank
-    });
+  const addDeck = async (deckId: string) => {
+    setDeckError(null);
+    const token = isSignedIn ? await getToken() : null;
+    getSocket().emit(
+      'room:add_deck',
+      { code: room.code, deckId, token },
+      (res?: { ok: boolean; error?: string }) => {
+        if (res && !res.ok && res.error) {
+          setDeckError(res.error);
+        }
+      }
+    );
   };
+
+  const removeDeck = (deckId: string) => {
+    setDeckError(null);
+    getSocket().emit(
+      'room:remove_deck',
+      { code: room.code, deckId },
+      (res?: { ok: boolean; error?: string }) => {
+        if (res && !res.ok && res.error) {
+          setDeckError(res.error);
+        }
+      }
+    );
+  };
+
+  const toggleDefaultBank = () => {
+    setDeckError(null);
+    getSocket().emit(
+      'room:set_default_bank',
+      {
+        code: room.code,
+        include: !room.includeDefaultBank
+      },
+      (res?: { ok: boolean; error?: string }) => {
+        if (res && !res.ok && res.error) {
+          setDeckError(res.error);
+        }
+      }
+    );
+  };
+
+  const addedDeckIds = new Set(room.addedDecks.map((d) => d.id));
+  const addableDecks = decks.filter((d) => !addedDeckIds.has(d.id));
+  const showDeckPoolPanel =
+    room.addedDecks.length > 0 || (isSignedIn && addableDecks.length > 0) || (!isSignedIn && HAS_CLERK);
+
+  const deckPoolPanel = showDeckPoolPanel ? (
+    <div className="room-decks-panel">
+      <div className="room-decks-header">
+        <span>✨ Własne quizy w pokoju</span>
+        {room.addedDecks.length > 0 && (
+          <button
+            type="button"
+            className={`tv-default-bank-toggle ${room.includeDefaultBank ? 'active' : ''}`}
+            onClick={toggleDefaultBank}
+          >
+            📚 Domyślne: {room.includeDefaultBank ? 'WŁ' : 'WYŁ'}
+          </button>
+        )}
+      </div>
+
+      {deckError && <div className="room-decks-error">{deckError}</div>}
+
+      {room.addedDecks.length > 0 && (
+        <div className="room-decks-chips">
+          {room.addedDecks.map((deck) => (
+            <span key={deck.id} className="room-deck-pill">
+              <span>
+                ✨ {deck.name} <small>({deck.addedByName})</small>
+              </span>
+              <button
+                type="button"
+                className="room-deck-remove"
+                aria-label={`Usuń quiz ${deck.name}`}
+                onClick={() => removeDeck(deck.id)}
+              >
+                ✕
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
+
+      {isSignedIn && addableDecks.length > 0 && (
+        <div className="room-decks-add-list">
+          {addableDecks.map((d) => (
+            <button
+              type="button"
+              key={d.id}
+              className="room-deck-add-chip"
+              onClick={() => void addDeck(d.id)}
+            >
+              ➕ Dorzuć: {d.name} ({d.questionCount})
+            </button>
+          ))}
+        </div>
+      )}
+
+      {!isSignedIn && HAS_CLERK && (
+        <UnifiedAuthModalButton className="room-decks-signin-btn">
+          🔑 Zaloguj się, aby dorzucić swój quiz
+        </UnifiedAuthModalButton>
+      )}
+    </div>
+  ) : null;
 
   const restart = () => {
     getSocket().emit('room:restart', room.code);
@@ -255,24 +404,9 @@ export function TvPage() {
                   <span>{MAX_ROUNDS}</span>
                 </div>
               </div>
-
-              {room.addedDecks.length > 0 && (
-                <div className="tv-added-decks-row">
-                  {room.addedDecks.map((deck) => (
-                    <span key={deck.id} className="tv-active-deck-badge">
-                      ✨ {deck.name} ({deck.addedByName})
-                    </span>
-                  ))}
-                  <button
-                    type="button"
-                    className={`tv-default-bank-toggle ${room.includeDefaultBank ? 'active' : ''}`}
-                    onClick={toggleDefaultBank}
-                  >
-                    📚 Domyślne: {room.includeDefaultBank ? 'WŁ' : 'WYŁ'}
-                  </button>
-                </div>
-              )}
             </div>
+
+            {deckPoolPanel}
 
             <div className="categories-picker">
               <div className="categories-picker-header">
@@ -466,6 +600,8 @@ export function TvPage() {
               ))}
             </div>
           )}
+
+          {deckPoolPanel}
 
           <div className="rounds-picker" style={{ justifyContent: 'center', marginTop: 8 }}>
             <label className="rounds-slider-label" htmlFor="tv-podium-rounds">
