@@ -1846,6 +1846,31 @@ input {
   text-decoration: underline;
 }
 
+.room-decks-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.room-decks-option {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(30, 41, 59, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.room-decks-option strong {
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
 .room-decks-chips,
 .room-decks-add-list {
   display: flex;

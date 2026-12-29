@@ -297,14 +297,18 @@ function TvPageContent({ isSignedIn, getToken }: TvAuthProps) {
       )}
 
       {!isSignedIn && HAS_CLERK && (
-        <>
-          <p className="room-decks-hint">
-            Aby zagrać własnymi pytaniami, zaloguj się tutaj na TV albo dołącz z telefonu i dorzuć swój quiz w lobby.
-          </p>
-          <UnifiedAuthModalButton className="room-decks-signin-btn">
-            🔑 Zaloguj się na TV, aby dorzucić swój quiz
-          </UnifiedAuthModalButton>
-        </>
+        <div className="room-decks-options">
+          <div className="room-decks-option">
+            <strong>📱 Z telefonu</strong>
+            <span>Dołącz do pokoju, zaloguj się i dorzuć swój quiz w lobby.</span>
+          </div>
+          <div className="room-decks-option">
+            <strong>📺 Na tym ekranie</strong>
+            <UnifiedAuthModalButton className="room-decks-signin-btn">
+              🔑 Zaloguj się tutaj
+            </UnifiedAuthModalButton>
+          </div>
+        </div>
       )}
 
       {isSignedIn && decks.length === 0 && (
