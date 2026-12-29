@@ -284,6 +284,10 @@
 
 .tv-screen .room-decks-header,
 .phone-screen .room-decks-header { color: #095d43; }
+.tv-screen .room-decks-hint,
+.phone-screen .room-decks-hint { color: #3d5246; }
+.tv-screen .room-decks-hint a,
+.phone-screen .room-decks-hint a { color: #095d43; }
 .tv-screen .room-decks-error,
 .phone-screen .room-decks-error { color: #a32626; }
 .tv-screen .room-deck-remove,

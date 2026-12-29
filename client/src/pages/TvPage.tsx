@@ -242,8 +242,7 @@ function TvPageContent({ isSignedIn, getToken }: TvAuthProps) {
 
   const addedDeckIds = new Set(room.addedDecks.map((d) => d.id));
   const addableDecks = decks.filter((d) => !addedDeckIds.has(d.id));
-  const showDeckPoolPanel =
-    room.addedDecks.length > 0 || (isSignedIn && addableDecks.length > 0) || (!isSignedIn && HAS_CLERK);
+  const showDeckPoolPanel = HAS_CLERK || room.addedDecks.length > 0;
 
   const deckPoolPanel = showDeckPoolPanel ? (
     <div className="room-decks-panel">
@@ -298,9 +297,36 @@ function TvPageContent({ isSignedIn, getToken }: TvAuthProps) {
       )}
 
       {!isSignedIn && HAS_CLERK && (
-        <UnifiedAuthModalButton className="room-decks-signin-btn">
-          🔑 Zaloguj się, aby dorzucić swój quiz
-        </UnifiedAuthModalButton>
+        <>
+          <p className="room-decks-hint">
+            Aby zagrać własnymi pytaniami, zaloguj się tutaj na TV albo dołącz z telefonu i dorzuć swój quiz w lobby.
+          </p>
+          <UnifiedAuthModalButton className="room-decks-signin-btn">
+            🔑 Zaloguj się na TV, aby dorzucić swój quiz
+          </UnifiedAuthModalButton>
+        </>
+      )}
+
+      {isSignedIn && decks.length === 0 && (
+        <p className="room-decks-hint">
+          Nie masz jeszcze własnych quizów. Stwórz je w{' '}
+          <a href="/decks" target="_blank" rel="noopener noreferrer">
+            Studio Pytań (/decks)
+          </a>{' '}
+          albo poproś innego gracza o dorzucenie quizu z telefonu.
+        </p>
+      )}
+
+      {isSignedIn && addableDecks.length > 0 && (
+        <p className="room-decks-hint">
+          Kliknij quiz powyżej, aby dodać go do puli pokoju — inni gracze też mogą dorzucić swoje pytania z telefonu.
+        </p>
+      )}
+
+      {isSignedIn && decks.length > 0 && addableDecks.length === 0 && (
+        <p className="room-decks-hint">
+          Wszystkie Twoje quizy są już w pokoju — inni gracze też mogą dorzucić swoje z telefonu.
+        </p>
       )}
     </div>
   ) : null;

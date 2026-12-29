@@ -1833,6 +1833,19 @@ input {
   color: #fca5a5;
 }
 
+.room-decks-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.room-decks-hint a {
+  color: var(--gold-bright);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 .room-decks-chips,
 .room-decks-add-list {
   display: flex;
