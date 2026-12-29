@@ -418,6 +418,12 @@ input {
   text-align: center;
 }
 
+.tv-url-link {
+  color: var(--gold);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 .tv-players-panel {
   display: flex;
   flex-direction: column;

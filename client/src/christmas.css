@@ -285,8 +285,14 @@ html[data-theme='christmas'] .tv-screen .tv-qr-card {
 }
 
 html[data-theme='christmas'] .tv-screen .tv-qr-card .join-step,
+html[data-theme='christmas'] .tv-screen .tv-qr-card .tv-join-description,
+html[data-theme='christmas'] .tv-screen .tv-qr-card .tv-url-hint,
 html[data-theme='christmas'] .tv-screen .tv-qr-card .tv-url-label {
   color: var(--xmas-pine-soft);
+}
+
+html[data-theme='christmas'] .tv-screen .tv-qr-card .tv-url-link {
+  color: var(--xmas-gold-soft);
 }
 
 html[data-theme='christmas'] .tv-screen .tv-qr-card .tv-code-huge {

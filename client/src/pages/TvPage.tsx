@@ -379,11 +379,10 @@ function TvPageContent({ isSignedIn, getToken }: TvAuthProps) {
             <div className="tv-code-huge">{room.code}</div>
             <div className="tv-url-hint">{effectiveJoinUrl}</div>
             <a
-              className="tv-url-hint"
+              className="tv-url-hint tv-url-link"
               href={effectiveJoinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: 'var(--gold)', fontWeight: 700, textDecoration: 'underline' }}
             >
               Grasz bez TV na tym urządzeniu? Otwórz kontroler w nowej karcie →
             </a>
