@@ -39,7 +39,7 @@ const FAQ = [
   },
   {
     question: 'Co zrobić, jeśli telefon nie może się połączyć?',
-    answer: 'Sprawdź, czy telefon i urządzenie z ekranem TV mają dostęp do tej samej sieci. Możesz też otworzyć kontroler i wpisać kod pokoju ręcznie.'
+    answer: 'Sprawdź połączenie z internetem (przy uruchomieniu lokalnym — czy oba urządzenia są w tej samej sieci) i odśwież stronę. Możesz też otworzyć kontroler i wpisać kod pokoju ręcznie.'
   }
 ];
 

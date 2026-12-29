@@ -395,7 +395,7 @@ function TvPageContent({ isSignedIn, getToken }: TvAuthProps) {
 
             {room.players.length === 0 ? (
               <p style={{ color: 'var(--muted)', fontSize: '1.2rem' }}>
-                Czekam na pierwszego gracza... Zeskanuj QR telefonem w tej samej sieci Wi-Fi.
+                Czekam na pierwszego gracza... Zeskanuj kod QR telefonem lub wpisz kod pokoju.
               </p>
             ) : (
               <div className="player-grid">

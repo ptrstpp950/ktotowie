@@ -1,6 +1,6 @@
 # Kto to wie (TV + Telefony)
 
-Imprezowa gra quizowa inspirowana *Wiedza to potęga* — działa na dowolnym TV z przeglądarką (lub przez przesłanie karty z Chrome) i telefonami w tej samej sieci Wi-Fi.
+Imprezowa gra quizowa inspirowana *Wiedza to potęga* — działa na dowolnym TV z przeglądarką (lub przez przesłanie karty z Chrome) i telefonami graczy (przez internet lub w sieci lokalnej).
 
 ## Funkcje MVP
 - **Ekran TV (`/tv`)**: kod QR do szybkiego dołączania, 4-znakowy kod pokoju, wybór liczby rund, pytania z timerem, ranking i podium.
